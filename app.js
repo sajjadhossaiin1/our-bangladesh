@@ -270,7 +270,7 @@ const FAQ = [
 
 const I18N = {
   bn: { brandSub:"আমাদের বাংলাদেশ", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
-    navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navQa:"Q&A",
+    navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navNews:"খবর", navQa:"Q&A",
     heroKicker:"জানুন · খুঁজুন · আবিষ্কার করুন", heroTitle:"আমাদের বাংলাদেশ",
     heroSub:"ইতিহাস, ভূগোল, সংস্কৃতি ও মানুষের গল্প — এক ঠিকানায়",
     searchLabel:"বাংলাদেশ সম্পর্কে প্রশ্ন করুন", searchPlaceholder:"বাংলাদেশ সম্পর্কে প্রশ্ন করুন...", searchBtn:"খুঁজুন",
@@ -305,6 +305,7 @@ const I18N = {
     aiFail:"AI উত্তর এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", retry:"আবার চেষ্টা করুন",
     noLocal:"এই প্রশ্নের সরাসরি উত্তর সাইটে নেই — AI উত্তর নিচে দেওয়া হলো।",
     todayTitle:"আজকের বাংলাদেশ", todayLead:"আপনার এলাকার আবহাওয়া ও নামাজের সময়, আর সামনের সরকারি ছুটি।",
+    newsTag:"সর্বশেষ হালনাগাদ", newsTitle:"বাংলাদেশের নতুন খবর", newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন",
     weatherTitle:"আবহাওয়া", prayerTitle:"নামাজের সময়", holidayTitle:"ছুটির দিন",
     humidity:"আর্দ্রতা", wind:"বাতাস", maxMin:"সর্বোচ্চ / সর্বনিম্ন", sunrise:"সূর্যোদয়", sunset:"সূর্যাস্ত",
     nextWord:"পরবর্তী", nextPrayer:"পরবর্তী নামাজ", approxWord:"সম্ভাব্য", govHoliday:"সরকারি ছুটি",
@@ -316,7 +317,7 @@ const I18N = {
     notFound:"কিছু পাওয়া যায়নি।", askFirst:"আগে একটি প্রশ্ন লিখুন।"
   },
   en: { brandSub:"Our Bangladesh", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
-    navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navQa:"Q&A",
+    navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navNews:"News", navQa:"Q&A",
     heroKicker:"Know · Search · Discover", heroTitle:"Our Bangladesh",
     heroSub:"History, geography, culture and people's stories — at one address",
     searchLabel:"Ask about Bangladesh", searchPlaceholder:"Ask a question about Bangladesh...", searchBtn:"Search",
@@ -351,6 +352,7 @@ const I18N = {
     aiFail:"The AI answer is not available right now. Check your internet and try again.", retry:"Try again",
     noLocal:"No direct answer on this site — the AI answer is below.",
     todayTitle:"Today in Bangladesh", todayLead:"Weather and prayer times for your area, and upcoming public holidays.",
+    newsTag:"Latest updates", newsTitle:"Latest Bangladesh News", newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source",
     weatherTitle:"Weather", prayerTitle:"Prayer Times", holidayTitle:"Public Holidays",
     humidity:"Humidity", wind:"Wind", maxMin:"Max / Min", sunrise:"Sunrise", sunset:"Sunset",
     nextWord:"next", nextPrayer:"Next prayer", approxWord:"approx.", govHoliday:"Government holiday",
@@ -362,6 +364,33 @@ const I18N = {
     notFound:"Nothing found.", askFirst:"Please write a question first."
   }
 };
+
+/* ---------- Latest news / updates (trusted sources only) ---------- */
+const NEWS = [
+  { dateBn:"১ জানুয়ারি ২০২৭", dateEn:"1 January 2027",
+    titleBn:"বাংলাদেশ–ভারত সম্পর্কে ‘নতুন দিগন্তে reset’-এর আহ্বান প্রধানমন্ত্রীর",
+    titleEn:"PM calls for a ‘reset into a new horizon’ in Bangladesh–India ties",
+    bodyBn:"নববর্ষের বার্তায় প্রধানমন্ত্রী তারেক রহমান ভারতের প্রধানমন্ত্রী নরেন্দ্র মোদিকে ২০২৭ সালকে বাংলাদেশ–ভারত সম্পর্ক নতুন করে গড়ার বছর করার আহ্বান জানিয়েছেন; সঙ্গে উপহার পাঠিয়েছেন ঢাকাই জামদানি কুর্তা। একই সঙ্গে ভুটান, মালদ্বীপ, নেপাল, পাকিস্তান ও শ্রীলঙ্কার সরকারপ্রধানদেরও শুভেচ্ছা ও উপহার পাঠিয়েছেন তিনি।",
+    bodyEn:"In a New Year message, Prime Minister Tarique Rahman urged Indian Prime Minister Narendra Modi to make 2027 the year to reset Bangladesh–India relations into a new horizon, sending a Dhakai jamdani kurta as a gift. He also sent greetings and gifts to the heads of government of Bhutan, the Maldives, Nepal, Pakistan and Sri Lanka.",
+    source:"The Business Standard (TBS)",
+    url:"https://www.tbsnews.net/foreign-policy/pm-tarique-calls-reset-bangladesh-india-ties-new-year-message-modi-1648931" },
+  { dateBn:"৩১ ডিসেম্বর ২০২৬", dateEn:"31 December 2026",
+    titleBn:"পদ্মা ব্যাংক: ৩ জানুয়ারি থেকে ২ লাখ টাকা পর্যন্ত আমানত ফেরতের আবেদন",
+    titleEn:"Padma Bank: apply from 3 January for deposits up to Tk 2 lakh back",
+    bodyBn:"বাংলাদেশ ব্যাংক সংকটে থাকা পদ্মা ব্যাংক অবসায়নের (liquidation) সিদ্ধান্ত নিয়েছে — দেশের ইতিহাসে প্রথম কোনো ব্যাংক এভাবে বন্ধ হচ্ছে। সুরক্ষিত আমানতের ২ লাখ টাকা পর্যন্ত ফেরত পেতে আমানতকারীরা ৩ জানুয়ারি ২০২৭ থেকে নিজ নিজ শাখায় আবেদন করতে পারবেন; এতে প্রায় ৮৯% আমানতকারী পুরো টাকা ফেরত পাবেন বলে জানিয়েছে বাংলাদেশ ব্যাংক।",
+    bodyEn:"Bangladesh Bank has decided to liquidate crisis-hit Padma Bank — the first bank closure of its kind in the country's history. Depositors can apply at their own branches from 3 January 2027 to get back protected deposits of up to Tk 2 lakh; Bangladesh Bank says nearly 89% of depositors will recover their full deposits this way.",
+    source:"The Business Standard (TBS) / Bangladesh Bank",
+    url:"https://www.tbsnews.net/bangladesh/89-padma-bank-depositors-get-full-deposits-back-january-bb-1648076" }
+];
+function renderNews() {
+  const grid = $("newsGrid"); if (!grid) return;
+  grid.innerHTML = NEWS.map(n => `<article class="news-card">
+    <p class="news-date">${esc(lang === "bn" ? n.dateBn : n.dateEn)}</p>
+    <h3>${esc(lang === "bn" ? n.titleBn : n.titleEn)}</h3>
+    <p>${esc(lang === "bn" ? n.bodyBn : n.bodyEn)}</p>
+    <p class="news-src">${esc(t("sourceWord"))}: ${esc(n.source)} · <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t("readSource"))}</a></p>
+  </article>`).join("");
+}
 
 let lang = localStorage.getItem("ob-lang") || "bn";
 let upazilas = UPAZILAS_FALLBACK.map(u => ({ en: u[0], bn: u[1], district: u[2], lat: u[3], lon: u[4] }));
@@ -1021,7 +1050,7 @@ function renderAll() {
   renderTimeline(); renderFacts(); renderCulture(); renderTourism();
   renderDistrictCards();
   renderDistricts($("districtFilter").value); renderPeople($("peopleFilter").value); renderFaq();
-  renderToday();
+  renderToday(); renderNews();
   if (selectedDistrict) showDistrictDetail(selectedDistrict, false);
   if (map) renderMap();
 }
