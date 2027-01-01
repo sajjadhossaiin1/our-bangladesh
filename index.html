@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Bangladesh | আমাদের বাংলাদেশ</title>
-<meta name="description" content="বাংলাদেশের ইতিহাস, ভূগোল, ম্যাপ, ৬৪ জেলা, সংস্কৃতি, পর্যটন, বিখ্যাত মানুষ ও প্রশ্নোত্তর — Bangla and English.">
+<meta name="description" content="Our Bangladesh — বাংলাদেশের সব তথ্য এক ঠিকানায়: ইতিহাস, ভূগোল, ম্যাপ, ৬৪ জেলা, সংস্কৃতি, পর্যটন, বিখ্যাত মানুষের জীবনী, আবহাওয়া, নামাজের সময়, ছুটির দিন ও প্রশ্নোত্তর। All information about Bangladesh in Bangla and English.">
+<meta name="keywords" content="Bangladesh, বাংলাদেশ, Dhaka, ঢাকা, districts, জেলা, map, ম্যাপ, history, ইতিহাস, weather, আবহাওয়া, prayer times, নামাজের সময়">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Our Bangladesh">
+<meta property="og:title" content="Our Bangladesh | আমাদের বাংলাদেশ">
+<meta property="og:description" content="বাংলাদেশ সম্পর্কে সব তথ্য — ইতিহাস, ম্যাপ, ৬৪ জেলা, বিখ্যাত মানুষ, আবহাওয়া ও নামাজের সময়। All about Bangladesh, Bangla + English.">
+<meta property="og:url" content="https://ourbangladesh.cv/">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Ratargul%20Swamp%20Forest%20Boat%20River%20Bangladesh.jpg?width=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Our Bangladesh | আমাদের বাংলাদেশ">
+<meta name="twitter:description" content="All information about Bangladesh — history, map, 64 districts, famous people, weather and prayer times. Bangla + English.">
+<link rel="canonical" href="https://ourbangladesh.cv/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23006a4e'/%3E%3Ccircle cx='46' cy='50' r='26' fill='%23f42a41'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +89,17 @@
     <div class="stat"><strong>১৯৭১</strong><span data-i18n="statIndependence">স্বাধীনতা</span></div>
   </section>
 
+
+  <section id="today" class="section wrap today-section">
+    <h2 data-i18n="todayTitle">আজকের বাংলাদেশ</h2>
+    <p class="section-lead" data-i18n="todayLead">আপনার এলাকার আবহাওয়া ও নামাজের সময়, আর সামনের সরকারি ছুটি।</p>
+    <div class="today-grid">
+      <article class="today-card" id="weatherCard" aria-live="polite"></article>
+      <article class="today-card" id="prayerCard" aria-live="polite"></article>
+      <article class="today-card" id="holidayCard"></article>
+    </div>
+  </section>
+
   <section id="map" class="section wrap">
     <p class="section-tag" data-i18n="mapTag">ইন্টারঅ্যাক্টিভ ম্যাপ</p>
     <h2 data-i18n="mapTitle">বাংলাদেশের ম্যাপ</h2>
@@ -138,9 +160,11 @@
 
   <section id="districts" class="section wrap">
     <h2 data-i18n="districtsTitle">৬৪ জেলা</h2>
-    <p class="section-lead" data-i18n="districtsLead">বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে ম্যাপে দেখা যাবে।</p>
+    <p class="section-lead" data-i18n="districtsLead">বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে বিস্তারিত তথ্য দেখা যাবে।</p>
     <label class="sr-only" for="districtFilter" data-i18n="districtFilterLabel">জেলা খুঁজুন</label>
     <input id="districtFilter" class="filter-input" type="search" autocomplete="off" data-i18n-ph="districtFilterPlaceholder" placeholder="জেলার নাম লিখুন...">
+    <div id="districtCards" class="district-cards"></div>
+    <div id="districtDetail" class="district-detail" aria-live="polite"></div>
     <div id="districtGrid"></div>
   </section>
 

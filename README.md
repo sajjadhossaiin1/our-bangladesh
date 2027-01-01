@@ -96,3 +96,67 @@ Photo credits (all Wikimedia Commons; file page:
   local answers still work.
 - Full upazila list needs internet on first load; offline fallback covers major upazilas.
 - Division populations are approximate (2022 census) and labelled as such.
+
+## Upgrade (2027-01-01 evening) — like Wikipedia, only about Bangladesh
+
+Sajjad's direction: the site should be like Wikipedia but only about
+Bangladesh, with all information; Wikipedia (Bangla/English) may be used as a
+trusted source. Everything real, from trusted sources; no AI images;
+Famous People card photo remains Khaleda Zia.
+
+New features:
+- **আজকের বাংলাদেশ / Today in Bangladesh** under the hero:
+  - Weather for the visitor's own area by IP location (Sajjad: "যে এলাকার
+    আইপি দিয়ে ঢুকবে সে এলাকারই যেন ওয়েদারের আপডেট দেয়"): IP location via
+    ipapi.co (fallback ipwho.is), weather via **Open-Meteo**
+    (api.open-meteo.com, trusted, free, no key; fallback wttr.in). City,
+    temperature, condition (BN+EN), humidity, wind, max/min, sunrise/sunset.
+    Dhaka fallback if IP lookup fails; friendly message, never fake data.
+  - Prayer times for the same IP-detected location via **Aladhan**
+    (api.aladhan.com, method 1 = University of Islamic Sciences, Karachi,
+    commonly used in Bangladesh; Hanafi school): Fajr, Dhuhr, Asr, Maghrib,
+    Isha, next prayer highlighted.
+  - Bangladesh public holidays 2027 (government list; moon-dependent
+    religious dates marked সম্ভাব্য/approx. — Eid-ul-Fitr ~9 Mar 2027,
+    Eid-ul-Adha ~16 May 2027 per Hijri conversion, may shift by a day with
+    moon sighting). Upcoming holidays shown from today.
+- **District detail:** featured district cards (real Wikimedia photos) plus
+  clicking any of the 64 districts shows division, area, population
+  (Bangladesh Bureau of Statistics, Population & Housing Census 2022,
+  labelled approx./প্রায়), upazila list, and famous places/food notes for
+  major districts. District facts sourced from BBS 2022 census figures as
+  tabulated on Wikipedia's "Districts of Bangladesh" (CC BY-SA).
+- **Famous people expanded 14 → 27** (added Bhashani, Tajuddin Ahmad, Syed
+  Nazrul Islam, Mohiuddin Jahangir, Jasimuddin, Sukanta Bhattacharya,
+  Satyajit Ray, Ritwik Ghatak, Qudrat-i-Khuda, Jagadish Chandra Bose,
+  Satyendra Nath Bose, Fazlur Rahman Khan, Anisuzzaman). Real Wikimedia
+  Commons portraits where available (each verified HTTP 200 image/jpeg:
+  Maulana_Bhasani_in_Havana,_Cuba.jpg; Tajuddin_Ahmad_in_1970_(cropped).jpg;
+  Jasimuddin_Lomax_1951_(2).jpg; Suakanta_Bhattacharya.jpg;
+  Satyajit_Ray_in_New_York_(cropped).jpg; Ritwik_Ghatak_2025_stamp_of_India.jpg;
+  J.C.Bose.JPG; SatyenBose1925.jpg; Anissuzaman_1_(cropped).jpg); initials
+  avatar where no free portrait (Syed Nazrul Islam, Mohiuddin Jahangir,
+  Qudrat-i-Khuda, Fazlur Rahman Khan) — never AI images.
+- District card photos (Wikimedia Commons, verified HTTP 200): Dhaka drone
+  view, Shah_Amanat_763.jpg (Chattogram), Durbar_Bangla_at_kuet.jpg (Khulna),
+  Sylhet_city_02.jpg, Rajshahi_city_(3).jpg, Barisal Skyline 2.jpg,
+  Tajhat_Rajbari_-_Side_View_(cropped).jpg (Rangpur), Mym_cityscape.jpg,
+  IUT_Lake_Auditorium.jpg (Gazipur), Skyline_in_Narayanganj_(02).jpg,
+  Fishing_in_Ramsagor.jpg (Dinajpur), Tarash_Bhaban_Pabna.jpg.
+- **Map scroll trap fixed:** Leaflet `scrollWheelZoom: false` (zoom buttons
+  and pinch still work).
+- **SEO:** description, keywords, canonical, Open Graph + Twitter card meta
+  (og:image is the real Ratargul Wikimedia photo) for Google/Facebook sharing.
+
+Attribution: factual content adapted from Wikipedia (Bangla/English),
+licensed CC BY-SA; district area/population from Bangladesh Bureau of
+Statistics census data; photos from Wikimedia Commons (credits above and
+file pages); weather Open-Meteo/wttr.in; prayer times Aladhan; IP location
+ipapi.co/ipwho.is; map OpenStreetMap contributors.
+
+API test notes (2027-01-01): ipwho.is returned a location; ipapi.co was
+rate-limited from the build network; Aladhan Dhaka 1 Jan 2027 returned
+Fajr 05:20, Dhuhr 12:02, Asr 15:47, Maghrib 17:23, Isha 18:43; Open-Meteo
+returned HTTP 429 (daily limit) from the shared build network IP, so the
+wttr.in fallback was added and tested (Dhaka 19°C at test time). Visitors
+on their own networks use Open-Meteo directly.

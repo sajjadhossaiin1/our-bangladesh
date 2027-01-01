@@ -136,7 +136,47 @@ const PEOPLE = [
     bioBn: "বাংলাদেশের সাবেক প্রধানমন্ত্রী (১৯৯৬–২০০১ ও ২০০৯–২০২৪) এবং আওয়ামী লীগের সভাপতি। শেখ মুজিবুর রহমানের কন্যা; দেশের সবচেয়ে দীর্ঘমেয়াদি প্রধানমন্ত্রী ছিলেন।" },
   { en: "A. K. Fazlul Huq", img: "A_k_fazlul_hoque.jpg", bn: "এ কে ফজলুল হক", years: "1873–1962",
     bioEn: "Statesman known as 'Sher-e-Bangla' (Tiger of Bengal). As premier of Bengal he championed peasants' rights and free primary education, and presented the Lahore Resolution in 1940.",
-    bioBn: "'শেরে বাংলা' নামে পরিচিত রাষ্ট্রনায়ক। বাংলার প্রধানমন্ত্রী হিসেবে কৃষকের অধিকার ও অবৈতনিক প্রাথমিক শিক্ষার পক্ষে কাজ করেন; ১৯৪০ সালে লাহোর প্রস্তাব উত্থাপন করেন।" }
+    bioBn: "'শেরে বাংলা' নামে পরিচিত রাষ্ট্রনায়ক। বাংলার প্রধানমন্ত্রী হিসেবে কৃষকের অধিকার ও অবৈতনিক প্রাথমিক শিক্ষার পক্ষে কাজ করেন; ১৯৪০ সালে লাহোর প্রস্তাব উত্থাপন করেন।" },
+  { en: "Abdul Hamid Khan Bhashani", img: "Maulana_Bhasani_in_Havana,_Cuba.jpg", bn: "আব্দুল হামিদ খান ভাসানী", years: "1880–1976",
+    bioEn: "Popular leader known as Maulana Bhashani, champion of peasants and the poor. He founded the Awami Muslim League in 1949 and remained a towering figure in Bengali politics.",
+    bioBn: "মওলানা ভাসানী নামে পরিচিত জননেতা, কৃষক ও গরিব মানুষের পক্ষের কণ্ঠ। ১৯৪৯ সালে আওয়ামী মুসলিম লীগ প্রতিষ্ঠা করেন; বাঙালির রাজনীতিতে বিশাল ব্যক্তিত্ব ছিলেন।" },
+  { en: "Tajuddin Ahmad", img: "Tajuddin_Ahmad_in_1970_(cropped).jpg", bn: "তাজউদ্দীন আহমদ", years: "1925–1975",
+    bioEn: "First Prime Minister of Bangladesh, who led the Mujibnagar government during the 1971 Liberation War. He was killed in Dhaka Central Jail on 3 November 1975.",
+    bioBn: "বাংলাদেশের প্রথম প্রধানমন্ত্রী; মুক্তিযুদ্ধের সময় মুজিবনগর সরকারের নেতৃত্ব দেন। ১৯৭৫ সালের ৩ নভেম্বর ঢাকা কেন্দ্রীয় কারাগারে নিহত হন।" },
+  { en: "Syed Nazrul Islam", bn: "সৈয়দ নজরুল ইসলাম", years: "1925–1975",
+    bioEn: "Acting President of Bangladesh during the Liberation War in 1971, when Sheikh Mujibur Rahman was imprisoned in Pakistan. Killed in jail on 3 November 1975.",
+    bioBn: "মুক্তিযুদ্ধের সময় বাংলাদেশের ভারপ্রাপ্ত রাষ্ট্রপতি, যখন শেখ মুজিবুর রহমান পাকিস্তানে বন্দি ছিলেন। ১৯৭৫ সালের ৩ নভেম্বর কারাগারে নিহত হন।" },
+  { en: "Mohiuddin Jahangir", bn: "মহিউদ্দিন জাহাঙ্গীর", years: "1948–1971",
+    bioEn: "Captain and Bir Sreshtho, Bangladesh's highest gallantry award. He was martyred on 14 December 1971 fighting to liberate Chapainawabganj.",
+    bioBn: "ক্যাপ্টেন ও বীরশ্রেষ্ঠ — বাংলাদেশের সর্বোচ্চ বীরত্বের খেতাব। চাঁপাইনবাবগঞ্জ মুক্ত করতে গিয়ে ১৯৭১ সালের ১৪ ডিসেম্বর শহীদ হন।" },
+  { en: "Jasimuddin", img: "Jasimuddin_Lomax_1951_(2).jpg", bn: "জসীমউদ্দীন", years: "1903–1976",
+    bioEn: "Poet known as 'Palli Kabi' (poet of rural Bengal) for works like Nakshi Kanthar Math, celebrating village life and folk culture.",
+    bioBn: "'পল্লীকবি' নামে পরিচিত কবি; নকশী কাঁথার মাঠসহ তাঁর কবিতায় গ্রামবাংলা ও লোকসংস্কৃতি উঠে এসেছে।" },
+  { en: "Sukanta Bhattacharya", img: "Suakanta_Bhattacharya.jpg", bn: "সুকান্ত ভট্টাচার্য", years: "1926–1947",
+    bioEn: "Rebel poet who wrote of hunger, poverty and hope for a new world; he died at only 20. His line 'the moon is like a burnt roti' is famous.",
+    bioBn: "বিদ্রোহী কবি; ক্ষুধা, দারিদ্র্য ও নতুন পৃথিবীর স্বপ্ন নিয়ে লিখেছেন, মাত্র ২০ বছর বয়সে মারা যান। 'ক্ষুধার রাজ্যে পৃথিবী গদ্যময়' তাঁর বিখ্যাত লাইন।" },
+  { en: "Satyajit Ray", img: "Satyajit_Ray_in_New_York_(cropped).jpg", bn: "সত্যজিৎ রায়", years: "1921–1992",
+    bioEn: "Legendary Bengali filmmaker of the Apu Trilogy and Charulata; his family roots were in Kishoreganj, in today's Bangladesh. He received an honorary Academy Award in 1992.",
+    bioBn: "কিংবদন্তি বাঙালি চলচ্চিত্রকার — অপু ত্রয়ী ও চারুলতার নির্মাতা; তাঁর পৈতৃক ভিটা আজকের বাংলাদেশের কিশোরগঞ্জে। ১৯৯২ সালে সম্মানসূচক অস্কার পান।" },
+  { en: "Ritwik Ghatak", img: "Ritwik_Ghatak_2025_stamp_of_India.jpg", bn: "ঋত্বিক ঘটক", years: "1925–1976",
+    bioEn: "Filmmaker born in Dhaka, known for Meghe Dhaka Tara and Titash Ekti Nadir Naam, telling stories of Partition and riverine Bengal.",
+    bioBn: "ঢাকায় জন্ম নেওয়া চলচ্চিত্রকার; মেঘে ঢাকা তারা ও তিতাস একটি নদীর নাম-এর জন্য পরিচিত — দেশভাগ ও নদীমাতৃক বাংলার গল্প বলেছেন।" },
+  { en: "Qudrat-i-Khuda", bn: "কুদরত-ই-খুদা", years: "1900–1977",
+    bioEn: "Scientist and educationist who led the Qudrat-i-Khuda Education Commission of 1974, shaping Bangladesh's education policy.",
+    bioBn: "বিজ্ঞানী ও শিক্ষাবিদ; ১৯৭৪ সালের কুদরত-ই-খুদা শিক্ষা কমিশনের প্রধান ছিলেন, যা বাংলাদেশের শিক্ষানীতিকে রূপ দেয়।" },
+  { en: "Jagadish Chandra Bose", img: "J.C.Bose.JPG", bn: "জগদীশ চন্দ্র বসু", years: "1858–1937",
+    bioEn: "Bengali scientist born in Munshiganj, pioneer of radio and plant physiology; he demonstrated wireless communication and that plants respond to stimuli.",
+    bioBn: "মুন্সীগঞ্জে জন্ম নেওয়া বাঙালি বিজ্ঞানী; বেতার ও উদ্ভিদ শারীরস্থানের পথিকৃৎ — তারবিহীন যোগাযোগ ও উদ্ভিদের সাড়া দেওয়ার বিষয়টি দেখান।" },
+  { en: "Satyendra Nath Bose", img: "SatyenBose1925.jpg", bn: "সত্যেন্দ্রনাথ বসু", years: "1894–1974",
+    bioEn: "Physicist who worked at Dhaka University; Bose-Einstein statistics and the 'boson' particle are named after him.",
+    bioBn: "ঢাকা বিশ্ববিদ্যালয়ে কাজ করা পদার্থবিজ্ঞানী; বোস-আইনস্টাইন পরিসংখ্যান ও 'বোসন' কণা তাঁর নামে নামকরণ করা।" },
+  { en: "Fazlur Rahman Khan", bn: "ফজলুর রহমান খান", years: "1929–1982",
+    bioEn: "Structural engineer from Dhaka who designed the Sears (Willis) Tower and John Hancock Center in Chicago, revolutionising tall-building design.",
+    bioBn: "ঢাকার কাঠামো প্রকৌশলী; শিকাগোর সিয়ার্স (উইলিস) টাওয়ার ও জন হ্যানকক সেন্টারের নকশা করে উঁচু ভবনের নকশায় বিপ্লব আনেন।" },
+  { en: "Anisuzzaman", img: "Anissuzaman_1_(cropped).jpg", bn: "আনিসুজ্জামান", years: "1937–2020",
+    bioEn: "Scholar of Bangla literature and language-movement veteran; a National Professor of Bangladesh.",
+    bioBn: "বাংলা সাহিত্যের পণ্ডিত ও ভাষা আন্দোলনের কর্মী; বাংলাদেশের জাতীয় অধ্যাপক ছিলেন।" }
+
 ];
 
 const TIMELINE = [
@@ -245,7 +285,7 @@ const I18N = {
     catTourism:"পর্যটন", catPeople:"বিখ্যাত মানুষ", catQa:"প্রশ্নোত্তর",
     historyTitle:"ইতিহাস", historyLead:"প্রাচীন বঙ্গ থেকে স্বাধীন বাংলাদেশ — গুরুত্বপূর্ণ মুহূর্তগুলো।",
     geoTitle:"ভূগোল ও জাতীয় পরিচয়", geoLead:"নদীমাতৃক বাংলাদেশের ভূমি, নদী, প্রকৃতি ও জাতীয় প্রতীক।",
-    districtsTitle:"৬৪ জেলা", districtsLead:"বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে ম্যাপে দেখা যাবে।",
+    districtsTitle:"৬৪ জেলা", districtsLead:"বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে বিস্তারিত তথ্য দেখা যাবে।",
     districtFilterLabel:"জেলা খুঁজুন", districtFilterPlaceholder:"জেলার নাম লিখুন...",
     cultureTitle:"সংস্কৃতি", cultureLead:"ভাষা, উৎসব, খাবার, পোশাক ও লোকসংস্কৃতি।",
     tourismTitle:"পর্যটন", tourismLead:"বাংলাদেশের বিখ্যাত দর্শনীয় স্থান।",
@@ -254,7 +294,7 @@ const I18N = {
     qaTitle:"প্রশ্নোত্তর", qaLead:"বাংলাদেশ সম্পর্কে যেকোনো প্রশ্ন করুন — উত্তর এখানেই পাবেন।",
     qaLabel:"আপনার প্রশ্ন", qaPlaceholder:"যেমন: বাংলাদেশের জাতীয় ফল কী?", qaBtn:"উত্তর খুঁজুন",
     faqTitle:"সাধারণ প্রশ্ন", footerText:"বাংলাদেশ সম্পর্কে জানার এক ঠিকানা — ourbangladesh.cv",
-    footerCredit:"ম্যাপ: OpenStreetMap · সব ছবি রিয়েল, ট্রাস্টেড সোর্স Wikimedia Commons থেকে · বিভাগ/জেলা/উপজেলা তথ্য: উন্মুক্ত বাংলাদেশ ভূ-তথ্য",
+    footerCredit:"ম্যাপ: OpenStreetMap · সব ছবি রিয়েল, ট্রাস্টেড সোর্স Wikimedia Commons থেকে · তথ্য: Wikipedia (CC BY-SA) ও বাংলাদেশ পরিসংখ্যান ব্যুরো · আবহাওয়া: Open-Meteo · নামাজ: Aladhan",
     divisionsList:"৮টি বিভাগ", districtsList:"৬৪টি জেলা", upazilasList:"উপজেলা",
     population:"জনসংখ্যা (আনুমানিক, ২০২২ আদমশুমারি)", divisionWord:"বিভাগ", districtWord:"জেলা", upazilaWord:"উপজেলা",
     inDivision:"বিভাগে", inDistrict:"জেলায়", districtsIn:"এই বিভাগের জেলা", upazilasIn:"এই জেলার উপজেলা",
@@ -264,6 +304,15 @@ const I18N = {
     localAnswer:"এই ওয়েবসাইট থেকে", aiAnswer:"AI উত্তর", thinking:"উত্তর খোঁজা হচ্ছে...",
     aiFail:"AI উত্তর এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", retry:"আবার চেষ্টা করুন",
     noLocal:"এই প্রশ্নের সরাসরি উত্তর সাইটে নেই — AI উত্তর নিচে দেওয়া হলো।",
+    todayTitle:"আজকের বাংলাদেশ", todayLead:"আপনার এলাকার আবহাওয়া ও নামাজের সময়, আর সামনের সরকারি ছুটি।",
+    weatherTitle:"আবহাওয়া", prayerTitle:"নামাজের সময়", holidayTitle:"ছুটির দিন",
+    humidity:"আর্দ্রতা", wind:"বাতাস", maxMin:"সর্বোচ্চ / সর্বনিম্ন", sunrise:"সূর্যোদয়", sunset:"সূর্যাস্ত",
+    nextWord:"পরবর্তী", nextPrayer:"পরবর্তী নামাজ", approxWord:"সম্ভাব্য", govHoliday:"সরকারি ছুটি",
+    holidayNote:"চাঁদ দেখার ওপর নির্ভরশীল ছুটির তারিখ একদিন এদিক-ওদিক হতে পারে।",
+    loading:"লোড হচ্ছে...", sourceWord:"সূত্র", yourArea:"আপনার এলাকা অনুযায়ী", fallbackLoc:"ডিফল্ট",
+    weatherFail:"আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    prayerFail:"নামাজের সময় এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    areaWord:"আয়তন", sqKm:"বর্গ কিমি", detailsWord:"বিস্তারিত জানুন", seeOnMap:"ম্যাপে দেখুন", closeWord:"বন্ধ করুন",
     notFound:"কিছু পাওয়া যায়নি।", askFirst:"আগে একটি প্রশ্ন লিখুন।"
   },
   en: { brandSub:"Our Bangladesh", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
@@ -282,7 +331,7 @@ const I18N = {
     catTourism:"Tourism", catPeople:"Famous People", catQa:"Q&A",
     historyTitle:"History", historyLead:"From ancient Bengal to independent Bangladesh — the key moments.",
     geoTitle:"Geography & national identity", geoLead:"Land, rivers, nature and national symbols of riverine Bangladesh.",
-    districtsTitle:"64 Districts", districtsLead:"All districts by division. Tap a district to see it on the map.",
+    districtsTitle:"64 Districts", districtsLead:"All districts by division. Tap a district to see its details.",
     districtFilterLabel:"Search districts", districtFilterPlaceholder:"Type a district name...",
     cultureTitle:"Culture", cultureLead:"Language, festivals, food, clothing and folk culture.",
     tourismTitle:"Tourism", tourismLead:"Famous places to visit in Bangladesh.",
@@ -291,7 +340,7 @@ const I18N = {
     qaTitle:"Q&A", qaLead:"Ask any question about Bangladesh — find the answer here.",
     qaLabel:"Your question", qaPlaceholder:"e.g. What is the national fruit of Bangladesh?", qaBtn:"Find answer",
     faqTitle:"Common questions", footerText:"One address to know Bangladesh — ourbangladesh.cv",
-    footerCredit:"Map: OpenStreetMap · All photos are real, from the trusted source Wikimedia Commons · Division/district/upazila data: open Bangladesh geo data",
+    footerCredit:"Map: OpenStreetMap · All photos are real, from the trusted source Wikimedia Commons · Facts: Wikipedia (CC BY-SA) & Bangladesh Bureau of Statistics · Weather: Open-Meteo · Prayer: Aladhan",
     divisionsList:"8 divisions", districtsList:"64 districts", upazilasList:"Upazilas",
     population:"Population (approx., 2022 census)", divisionWord:"Division", districtWord:"District", upazilaWord:"Upazila",
     inDivision:"division", inDistrict:"district", districtsIn:"Districts in this division", upazilasIn:"Upazilas in this district",
@@ -301,6 +350,15 @@ const I18N = {
     localAnswer:"From this website", aiAnswer:"AI answer", thinking:"Searching for an answer...",
     aiFail:"The AI answer is not available right now. Check your internet and try again.", retry:"Try again",
     noLocal:"No direct answer on this site — the AI answer is below.",
+    todayTitle:"Today in Bangladesh", todayLead:"Weather and prayer times for your area, and upcoming public holidays.",
+    weatherTitle:"Weather", prayerTitle:"Prayer Times", holidayTitle:"Public Holidays",
+    humidity:"Humidity", wind:"Wind", maxMin:"Max / Min", sunrise:"Sunrise", sunset:"Sunset",
+    nextWord:"next", nextPrayer:"Next prayer", approxWord:"approx.", govHoliday:"Government holiday",
+    holidayNote:"Moon-dependent holiday dates may shift by a day with moon sighting.",
+    loading:"Loading...", sourceWord:"Source", yourArea:"for your area", fallbackLoc:"default",
+    weatherFail:"Weather is not available right now. Check your internet and try again.",
+    prayerFail:"Prayer times are not available right now. Check your internet and try again.",
+    areaWord:"Area", sqKm:"sq km", detailsWord:"Details", seeOnMap:"See on map", closeWord:"Close",
     notFound:"Nothing found.", askFirst:"Please write a question first."
   }
 };
@@ -412,7 +470,7 @@ function renderDistricts(filter) {
         `<button type="button" class="district-chip" data-district="${esc(d.en)}">${esc(nameOf(d))}</button>`).join("")}</div></div>`;
   }).join("") || `<p>${esc(t("notFound"))}</p>`;
   $("districtGrid").querySelectorAll("[data-district]").forEach(btn =>
-    btn.addEventListener("click", () => { showOnMap("district", btn.dataset.district); document.getElementById("map").scrollIntoView({ behavior: "smooth" }); }));
+    btn.addEventListener("click", () => showDistrictDetail(btn.dataset.district, true)));
 }
 function renderPeople(filter) {
   const q = (filter || "").trim().toLowerCase();
@@ -429,11 +487,317 @@ function renderFaq() {
 $("districtFilter").addEventListener("input", e => renderDistricts(e.target.value));
 $("peopleFilter").addEventListener("input", e => renderPeople(e.target.value));
 
+
+/* ---------- District facts: [area km2, population 2022 census] ----------
+   Source: Bangladesh Bureau of Statistics, Population & Housing Census 2022
+   (preliminary report), via the district table citing BBS. Labelled approx. */
+const DISTRICT_INFO = {
+  "Bagerhat":[3959,1613079], "Bandarban":[4479,481109], "Barguna":[1831,1010530], "Barishal":[2785,2570450],
+  "Bhola":[3403,1932514], "Bogura":[2899,3734300], "Brahmanbaria":[1881,3306559], "Chandpur":[1645,2635748],
+  "Chapainawabganj":[1703,1835527], "Chattogram":[5283,9169464], "Chuadanga":[1174,1234066], "Cox's Bazar":[2492,2823265],
+  "Cumilla":[3146,6212216], "Dhaka":[1464,14734701], "Dinajpur":[3444,3315238], "Faridpur":[2053,2162876],
+  "Feni":[990,1648896], "Gaibandha":[2115,2562232], "Gazipur":[1806,5263474], "Gopalganj":[1469,1295053],
+  "Habiganj":[2637,2358886], "Jamalpur":[2115,2499737], "Jashore":[2607,3076849], "Jhalokati":[707,661161],
+  "Jhenaidah":[1965,1771304], "Joypurhat":[1012,956430], "Khagrachhari":[2749,714119], "Khulna":[4394,2613385],
+  "Kishoreganj":[2689,3267630], "Kurigram":[2245,2329161], "Kushtia":[1609,2149692], "Lakshmipur":[1440,1938111],
+  "Lalmonirhat":[1247,1428406], "Madaripur":[1125,1293027], "Magura":[1039,1033115], "Manikganj":[1384,1558024],
+  "Meherpur":[742,705356], "Moulvibazar":[2799,2123445], "Munshiganj":[1004,1625418], "Mymensingh":[4395,5899052],
+  "Naogaon":[3436,2784598], "Narail":[968,788673], "Narayanganj":[684,3909138], "Narsingdi":[1150,2584452],
+  "Natore":[1900,1859921], "Netrokona":[2794,2324856], "Nilphamari":[1547,3092567], "Noakhali":[3686,3625252],
+  "Pabna":[2376,2909622], "Panchagarh":[1405,1179843], "Patuakhali":[3221,1727254], "Pirojpur":[1278,1198193],
+  "Rajbari":[1092,1189821], "Rajshahi":[2425,2915013], "Rangamati":[6116,647587], "Rangpur":[2401,3169615],
+  "Satkhira":[3817,2196581], "Shariatpur":[1174,1294561], "Sherpur":[1365,1501853], "Sirajganj":[2402,3357708],
+  "Sunamganj":[3747,2695495], "Sylhet":[3452,3857037], "Tangail":[3414,4037608], "Thakurgaon":[1781,1533894]
+};
+
+/* Richer real notes + real Wikimedia photos for major districts */
+const DISTRICT_NOTES = {
+  "Dhaka": { img:"Drone_view_from_Kamal_Atatürk_Avenue.jpg",
+    en:"Capital district. Famous: Lalbagh Fort, Ahsan Manzil, Jatiya Sangsad Bhaban, Old Dhaka food (biryani, bakarkhani).",
+    bn:"রাজধানী জেলা। বিখ্যাত: লালবাগ কেল্লা, আহসান মঞ্জিল, জাতীয় সংসদ ভবন, পুরান ঢাকার খাবার (বিরিয়ানি, বাকরখানি)।" },
+  "Chattogram": { img:"Shah_Amanat_763.jpg",
+    en:"Main seaport city on the Karnaphuli river. Famous: Patenga beach, Foy's Lake, hill views; mejbani beef is a beloved dish.",
+    bn:"কর্ণফুলী নদীর তীরে প্রধান সমুদ্রবন্দর শহর। বিখ্যাত: পতেঙ্গা সৈকত, ফয়েজ লেক, পাহাড়ি দৃশ্য; মেজবানি মাংস প্রিয় খাবার।" },
+  "Khulna": { img:"Durbar_Bangla_at_kuet.jpg",
+    en:"Gateway to the Sundarbans mangrove forest. Famous: Mongla port nearby, shrimp and fish trade.",
+    bn:"সুন্দরবনের প্রবেশদ্বার। বিখ্যাত: কাছেই মোংলা বন্দর, চিংড়ি ও মাছের ব্যবসা।" },
+  "Sylhet": { img:"Sylhet_city_02.jpg",
+    en:"Tea country in the northeast. Famous: Ratargul swamp forest, Jaflong, shrine of Hazrat Shah Jalal; seven-layer tea is from nearby Sreemangal.",
+    bn:"উত্তর-পূর্বের চায়ের দেশ। বিখ্যাত: রাতারগুল জলাবন, জাফলং, হযরত শাহজালালের মাজার; কাছের শ্রীমঙ্গলের সাত রঙের চা।" },
+  "Rajshahi": { img:"Rajshahi_city_(3).jpg",
+    en:"Silk and mango city on the Padma. Famous: Puthia temple complex, Varendra Museum; Fazli and Langra mangoes.",
+    bn:"পদ্মার তীরে রেশম ও আমের শহর। বিখ্যাত: পুঠিয়া মন্দির কমপ্লেক্স, বরেন্দ্র জাদুঘর; ফজলি ও ল্যাংড়া আম।" },
+  "Barishal": { img:"Barisal Skyline 2.jpg",
+    en:"Riverine southern city, often called the Venice of Bengal. Famous: floating guava markets, Durga Sagar lake.",
+    bn:"নদীমাতৃক দক্ষিণের শহর, বাংলার ভেনিস বলা হয়। বিখ্যাত: ভাসমান পেয়ারা বাজার, দুর্গা সাগর দিঘি।" },
+  "Rangpur": { img:"Tajhat_Rajbari_-_Side_View_(cropped).jpg",
+    en:"Northern city. Famous: Tajhat Palace, Carmichael College; rice and potato farming region.",
+    bn:"উত্তরের শহর। বিখ্যাত: তাজহাট রাজবাড়ি, কারমাইকেল কলেজ; ধান ও আলুর অঞ্চল।" },
+  "Mymensingh": { img:"Mym_cityscape.jpg",
+    en:"City on the Brahmaputra. Famous: Bangladesh Agricultural University, Shilpacharya Zainul Abedin Museum; muktanagacha monda sweet.",
+    bn:"ব্রহ্মপুত্রের তীরের শহর। বিখ্যাত: বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, শিল্পাচার্য জয়নুল আবেদিন জাদুঘর; মুক্তাগাছার মণ্ডা।" },
+  "Cox's Bazar": { img:"A_dusk_at_Cox's_Bazar_sea_beach.jpg",
+    en:"Home to one of the world's longest natural sea beaches (about 120 km) and Saint Martin's coral island.",
+    bn:"বিশ্বের অন্যতম দীর্ঘ প্রাকৃতিক সমুদ্রসৈকতের (প্রায় ১২০ কিমি) ও সেন্ট মার্টিন প্রবাল দ্বীপের জেলা।" },
+  "Gazipur": { img:"IUT_Lake_Auditorium.jpg",
+    en:"Industrial district north of Dhaka. Famous: Bhawal National Park, Bangabandhu Safari Park; garment factories.",
+    bn:"ঢাকার উত্তরে শিল্প জেলা। বিখ্যাত: ভাওয়াল জাতীয় উদ্যান, বঙ্গবন্ধু সাফারি পার্ক; পোশাক কারখানা।" },
+  "Narayanganj": { img:"Skyline_in_Narayanganj_(02).jpg",
+    en:"Old river port and knitwear hub on the Shitalakshya. Famous: Sonargaon, the ancient capital nearby.",
+    bn:"শীতলক্ষ্যার তীরে পুরনো নদীবন্দর ও নিটওয়্যার শিল্পের কেন্দ্র। বিখ্যাত: কাছেই প্রাচীন রাজধানী সোনারগাঁ।" },
+  "Cumilla": { en:"Famous: Mainamati Buddhist ruins, Shalban Vihara; roshmalai sweet of Cumilla is well known.",
+    bn:"বিখ্যাত: ময়নামতি বৌদ্ধ ধ্বংসাবশেষ, শালবন বিহার; কুমিল্লার রসমালাই পরিচিত।" },
+  "Bogura": { en:"One of the oldest towns in Bengal. Famous: Mahasthangarh ancient city nearby; Bogura curd (doi) is famous.",
+    bn:"বাংলার প্রাচীনতম শহরগুলোর একটি। বিখ্যাত: কাছেই মহাস্থানগড় প্রাচীন নগরী; বগুড়ার দই বিখ্যাত।" },
+  "Jashore": { en:"Famous: flower gardens of Gadkhali, date-palm juice and gur in winter.",
+    bn:"বিখ্যাত: গদখালির ফুলের বাগান, শীতে খেজুরের রস ও গুড়।" },
+  "Dinajpur": { img:"Fishing_in_Ramsagor.jpg",
+    en:"Famous: Kantajew Temple, Ramsagar lake; fine rice varieties such as Kataribhog.",
+    bn:"বিখ্যাত: কান্তজিউ মন্দির, রামসাগর দিঘি; কাটারিভোগসহ উন্নত ধান।" },
+  "Pabna": { img:"Tarash_Bhaban_Pabna.jpg",
+    en:"Famous: Hardinge Bridge over the Padma nearby, Rooppur; ghee and sweets of Pabna.",
+    bn:"বিখ্যাত: কাছেই পদ্মার ওপর হার্ডিঞ্জ ব্রিজ, রূপপুর; পাবনার ঘি ও মিষ্টি।" },
+  "Bandarban": { img:"Buddha_Dhatu_Jadi_06.jpg",
+    en:"Hill district of the Chittagong Hill Tracts. Famous: Nilgiri, Boga Lake, Nafakhum waterfall, Saka Haphong peak.",
+    bn:"পার্বত্য চট্টগ্রামের পাহাড়ি জেলা। বিখ্যাত: নীলগিরি, বগা লেক, নাফাখুম ঝরনা, সাকা হাফং চূড়া।" },
+  "Rangamati": { img:"Sajek_Valley_2_(cropped).jpg",
+    en:"Largest district by area, on Kaptai Lake. Famous: Sajek Valley, Hanging Bridge, Shuvolong waterfall.",
+    bn:"আয়তনে সবচেয়ে বড় জেলা, কাপ্তাই হ্রদের তীরে। বিখ্যাত: সাজেক ভ্যালি, ঝুলন্ত সেতু, শুভলং ঝরনা।" },
+  "Bagerhat": { img:"Sixty_Dome_Mosque,Bagerhat.jpg",
+    en:"Famous: Sixty Dome Mosque and the mosque city of Khan Jahan Ali, a UNESCO World Heritage site.",
+    bn:"বিখ্যাত: ষাট গম্বুজ মসজিদ ও খান জাহান আলীর মসজিদ নগরী, ইউনেস্কো বিশ্ব ঐতিহ্য।" },
+  "Moulvibazar": { img:"Sreemangal_tea_garden_2017-08-20.jpg",
+    en:"Tea capital district. Famous: Sreemangal tea gardens, Lawachara rainforest, Madhabkunda waterfall.",
+    bn:"চায়ের রাজধানী জেলা। বিখ্যাত: শ্রীমঙ্গলের চা বাগান, লাউয়াছড়া বন, মাধবকুণ্ড জলপ্রপাত।" },
+  "Sunamganj": { img:"Tanguar_Haor_1.jpg",
+    en:"Haor wetland district. Famous: Tanguar Haor, Jadukata river, migratory birds in winter.",
+    bn:"হাওর অঞ্চলের জেলা। বিখ্যাত: টাঙ্গুয়ার হাওর, যাদুকাটা নদী, শীতে পরিযায়ী পাখি।" },
+  "Patuakhali": { img:"Sunset!_Their_best_moment_together.jpg",
+    en:"Coastal district. Famous: Kuakata beach, where sunrise and sunset are both seen over the sea.",
+    bn:"উপকূলীয় জেলা। বিখ্যাত: কুয়াকাটা সৈকত, যেখান থেকে সূর্যোদয় ও সূর্যাস্ত দুটোই দেখা যায়।" },
+  "Tangail": { en:"Famous: Tangail saree weaving, Atia Mosque, Madhupur sal forest; porabari chomchom sweet.",
+    bn:"বিখ্যাত: টাঙ্গাইলের শাড়ি বুনন, আতিয়া মসজিদ, মধুপুর শালবন; পোড়াবাড়ির চমচম।" },
+  "Kushtia": { en:"Famous: Lalon Shah's shrine at Chheuria, Shilaidaha Kuthibari of Rabindranath Tagore.",
+    bn:"বিখ্যাত: ছেঁউড়িয়ায় লালন শাহের মাজার, রবীন্দ্রনাথের শিলাইদহ কুঠিবাড়ি।" }
+};
+const FEATURED_DISTRICTS = ["Dhaka","Chattogram","Khulna","Sylhet","Rajshahi","Barishal","Rangpur","Mymensingh"];
+
+/* Bangladesh public holidays 2027. Fixed dates per government holiday list;
+   moon-dependent religious dates are approximate (সম্ভাব্য) and may shift
+   by a day with moon sighting. */
+const HOLIDAYS_2027 = [
+  ["2027-01-01","English New Year","ইংরেজি নববর্ষ",0],
+  ["2027-02-21","Shaheed Day & International Mother Language Day","শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",0],
+  ["2027-03-09","Eid-ul-Fitr","ঈদুল ফিতর",1],
+  ["2027-03-26","Independence Day","স্বাধীনতা দিবস",0],
+  ["2027-04-14","Pohela Boishakh (Bengali New Year)","পহেলা বৈশাখ (বাংলা নববর্ষ)",0],
+  ["2027-05-01","May Day","মে দিবস",0],
+  ["2027-05-16","Eid-ul-Adha","ঈদুল আজহা",1],
+  ["2027-05-20","Buddha Purnima","বুদ্ধ পূর্ণিমা",1],
+  ["2027-06-15","Ashura","আশুরা",1],
+  ["2027-08-25","Janmashtami","জন্মাষ্টমী",1],
+  ["2027-10-09","Durga Puja (Vijaya Dashami)","দুর্গাপূজা (বিজয়া দশমী)",1],
+  ["2027-12-16","Victory Day","বিজয় দিবস",0],
+  ["2027-12-25","Christmas Day","বড়দিন",0]
+];
+
+/* ---------- Today in Bangladesh: visitor-area weather + prayer ---------- */
+/* Sajjad's rule: whoever enters, weather & prayer times are for the area
+   of their IP. IP location: ipapi.co (fallback ipwho.is). Weather:
+   Open-Meteo (fallback wttr.in). Prayer: Aladhan, method 1 (University of
+   Islamic Sciences, Karachi — commonly used in Bangladesh), Hanafi school.
+   All free, no key, trusted public APIs. Dhaka is the fallback location.
+   Never fake data: if an API fails, say so plainly. */
+let visitorLoc = null; // {city, country, lat, lon, fallback}
+let weatherData = null, prayerData = null, todayError = { weather:false, prayer:false };
+
+const WEATHER_CODES = {
+  0:["Clear sky","পরিষ্কার আকাশ"],1:["Mainly clear","প্রায় পরিষ্কার"],2:["Partly cloudy","আংশিক মেঘলা"],
+  3:["Overcast","মেঘলা"],45:["Fog","কুয়াশা"],48:["Fog","কুয়াশা"],
+  51:["Light drizzle","হালকা গুঁড়ি বৃষ্টি"],53:["Drizzle","গুঁড়ি বৃষ্টি"],55:["Drizzle","গুঁড়ি বৃষ্টি"],
+  61:["Light rain","হালকা বৃষ্টি"],63:["Rain","বৃষ্টি"],65:["Heavy rain","ভারী বৃষ্টি"],
+  80:["Rain showers","বৃষ্টির ঝাপটা"],81:["Rain showers","বৃষ্টির ঝাপটা"],82:["Heavy showers","ভারী ঝাপটা"],
+  95:["Thunderstorm","বজ্রঝড়"],96:["Thunderstorm","বজ্রঝড়"],99:["Thunderstorm","বজ্রঝড়"]
+};
+async function fetchJson(url, ms) {
+  const c = new AbortController(); const timer = setTimeout(() => c.abort(), ms || 12000);
+  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  finally { clearTimeout(timer); }
+}
+async function detectLocation() {
+  try {
+    const d = await fetchJson("https://ipapi.co/json/");
+    if (d && !d.error && typeof d.latitude === "number")
+      return { city: d.city || "", country: d.country_name || "", lat: d.latitude, lon: d.longitude, fallback: false };
+    throw new Error("ipapi");
+  } catch (_) {
+    try {
+      const d = await fetchJson("https://ipwho.is/");
+      if (d && d.success && typeof d.latitude === "number")
+        return { city: d.city || "", country: d.country || "", lat: d.latitude, lon: d.longitude, fallback: false };
+    } catch (__) { /* fall through */ }
+  }
+  return { city: "Dhaka", country: "Bangladesh", lat: 23.81, lon: 90.41, fallback: true };
+}
+async function loadWeather(loc) {
+  try {
+    const d = await fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+      `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m` +
+      `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+    const c = d.current, day = d.daily || {};
+    const cond = WEATHER_CODES[c.weather_code] || ["—","—"];
+    return { source: "Open-Meteo", temp: Math.round(c.temperature_2m), humidity: c.relative_humidity_2m,
+      wind: Math.round(c.wind_speed_10m), condEn: cond[0], condBn: cond[1],
+      sunrise: (day.sunrise || [""])[0].slice(11, 16), sunset: (day.sunset || [""])[0].slice(11, 16),
+      tMax: day.temperature_2m_max ? Math.round(day.temperature_2m_max[0]) : null,
+      tMin: day.temperature_2m_min ? Math.round(day.temperature_2m_min[0]) : null };
+  } catch (_) {
+    const d = await fetchJson(`https://wttr.in/${loc.lat},${loc.lon}?format=j1`);
+    const c = d.current_condition[0], astro = (d.weather[0] || {}).astronomy?.[0] || {};
+    const desc = (c.weatherDesc[0] || {}).value || "—";
+    return { source: "wttr.in", temp: Math.round(+c.temp_C), humidity: +c.humidity,
+      wind: Math.round(+c.windspeedKmph), condEn: desc, condBn: desc,
+      sunrise: astro.sunrise || "", sunset: astro.sunset || "",
+      tMax: d.weather[0] ? Math.round(+d.weather[0].maxtempC) : null,
+      tMin: d.weather[0] ? Math.round(+d.weather[0].mintempC) : null };
+  }
+}
+async function loadPrayer(loc) {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0"), mm = String(now.getMonth() + 1).padStart(2, "0");
+  const d = await fetchJson(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${now.getFullYear()}` +
+    `?latitude=${loc.lat}&longitude=${loc.lon}&method=1&school=1`);
+  const tm = d.data.timings;
+  return { Fajr: tm.Fajr, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha, Sunrise: tm.Sunrise };
+}
+async function loadToday() {
+  renderToday();
+  visitorLoc = await detectLocation();
+  renderToday();
+  try { weatherData = await loadWeather(visitorLoc); } catch (_) { todayError.weather = true; }
+  renderToday();
+  try { prayerData = await loadPrayer(visitorLoc); } catch (_) { todayError.prayer = true; }
+  renderToday();
+}
+function fmtTime(hhmm) {
+  if (!hhmm) return "—";
+  const m = String(hhmm).match(/(\d{1,2}):(\d{2})/); if (!m) return hhmm;
+  let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return bnNum(`${h}:${m[2]} ${ap}`);
+}
+function renderToday() {
+  const locName = visitorLoc ? (visitorLoc.city || visitorLoc.country || "Dhaka") : "…";
+  const locBadge = visitorLoc && visitorLoc.fallback ? `${locName} (${t("fallbackLoc")})` : locName;
+  // Weather card
+  let w = `<h3>${esc(t("weatherTitle"))} <span class="loc">${esc(locBadge)}</span></h3>`;
+  if (weatherData) {
+    w += `<div class="weather-main"><span class="weather-temp">${bnNum(weatherData.temp)}°C</span>
+      <span class="weather-cond">${esc(lang === "bn" ? weatherData.condBn : weatherData.condEn)}</span></div>
+      <ul class="weather-rows">
+      <li><span>${esc(t("humidity"))}</span><strong>${bnNum(weatherData.humidity)}%</strong></li>
+      <li><span>${esc(t("wind"))}</span><strong>${bnNum(weatherData.wind)} km/h</strong></li>
+      ${weatherData.tMax !== null ? `<li><span>${esc(t("maxMin"))}</span><strong>${bnNum(weatherData.tMax)}° / ${bnNum(weatherData.tMin)}°</strong></li>` : ""}
+      ${weatherData.sunrise ? `<li><span>${esc(t("sunrise"))} / ${esc(t("sunset"))}</span><strong>${fmtTime(weatherData.sunrise)} / ${fmtTime(weatherData.sunset)}</strong></li>` : ""}
+      </ul><p class="src-note">${esc(t("sourceWord"))}: ${esc(weatherData.source)} · ${esc(t("yourArea"))}</p>`;
+  } else if (todayError.weather) {
+    w += `<p>${esc(t("weatherFail"))}</p>`;
+  } else w += `<p>${esc(t("loading"))}</p>`;
+  $("weatherCard").innerHTML = w;
+  // Prayer card
+  let p = `<h3>${esc(t("prayerTitle"))} <span class="loc">${esc(locBadge)}</span></h3>`;
+  if (prayerData) {
+    const names = [["Fajr","ফজর"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","ইশা"]];
+    const now = new Date(); const nowMin = now.getHours() * 60 + now.getMinutes();
+    let nextKey = null;
+    for (const [k] of names) {
+      const [h, m] = prayerData[k].split(":").map(Number);
+      if (h * 60 + m > nowMin) { nextKey = k; break; }
+    }
+    p += `<ul class="prayer-rows">${names.map(([k, bn]) =>
+      `<li class="${k === nextKey ? "next" : ""}"><span>${esc(lang === "bn" ? bn : k)}${k === nextKey ? " · " + esc(t("nextWord")) : ""}</span><strong>${fmtTime(prayerData[k])}</strong></li>`).join("")}</ul>`;
+    if (nextKey) {
+      const bnName = names.find(n => n[0] === nextKey)[1];
+      p += `<div class="prayer-next">${esc(t("nextPrayer"))}: ${esc(lang === "bn" ? bnName : nextKey)} — ${fmtTime(prayerData[nextKey])}</div>`;
+    }
+    p += `<p class="src-note">${esc(t("sourceWord"))}: Aladhan · ${esc(t("yourArea"))}</p>`;
+  } else if (todayError.prayer) {
+    p += `<p>${esc(t("prayerFail"))}</p>`;
+  } else p += `<p>${esc(t("loading"))}</p>`;
+  $("prayerCard").innerHTML = p;
+  // Holidays card
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const upcoming = HOLIDAYS_2027.filter(h => h[0] >= todayStr).slice(0, 5);
+  const show = upcoming.length ? upcoming : HOLIDAYS_2027.slice(0, 5);
+  $("holidayCard").innerHTML = `<h3>${esc(t("holidayTitle"))}</h3>
+    <ul class="holiday-rows">${show.map((h, i) => {
+      const d = new Date(h[0] + "T00:00:00");
+      return `<li><span class="holiday-date ${i % 2 ? "" : "red"}">${bnNum(d.getDate())}<br>${esc(lang === "bn" ? ["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"][d.getMonth()] : EN_MONTHS[d.getMonth()].slice(0, 3))}</span>
+      <span class="holiday-name">${esc(lang === "bn" ? h[2] : h[1])}${h[3] ? ` <span class="approx">(${esc(t("approxWord"))})</span>` : ""}
+      <small>${bnNum(d.getFullYear())} · ${esc(t("govHoliday"))}</small></span></li>`;
+    }).join("")}</ul>
+    <p class="src-note">${esc(t("holidayNote"))}</p>`;
+}
+
+/* ---------- District detail ---------- */
+let selectedDistrict = null;
+function fmtPop(n) {
+  if (lang === "bn") {
+    if (n >= 10000000) return "প্রায় " + bnNum((n / 10000000).toFixed(2).replace(/\.?0+$/, "")) + " কোটি";
+    return "প্রায় " + bnNum(Math.round(n / 100000)) + " লাখ";
+  }
+  return "approx. " + (n / 1000000).toFixed(1).replace(/\.0$/, "") + " million";
+}
+function districtDetailHtml(d) {
+  const info = DISTRICT_INFO[d.en], note = DISTRICT_NOTES[d.en] || {};
+  const div = divisionByEn(d.division);
+  const ups = upazilas.filter(u => u.district === d.en);
+  return `${note.img ? `<img class="dd-photo" src="${commonsImg(note.img, 1000)}" alt="${esc(nameOf(d))}" loading="lazy" onerror="this.remove()">` : ""}
+    <h3>${esc(nameOf(d))} ${esc(t("districtWord"))} <small>(${esc(otherName(d))})</small></h3>
+    <ul>
+      <li><small>${esc(t("divisionWord"))}</small><strong>${esc(div ? nameOf(div) : d.division)}</strong></li>
+      ${info ? `<li><small>${esc(t("areaWord"))}</small><strong>${bnNum(info[0].toLocaleString("en-IN"))} ${esc(t("sqKm"))}</strong></li>
+      <li><small>${esc(t("population"))}</small><strong>${esc(fmtPop(info[1]))}</strong></li>` : ""}
+      <li><small>${esc(t("upazilasIn"))}</small><strong>${bnNum(ups.length)}</strong></li>
+    </ul>
+    ${note.en ? `<p>${esc(lang === "bn" ? note.bn : note.en)}</p>` : ""}
+    ${ups.length ? `<p><strong>${esc(t("upazilaWord"))}:</strong> ${ups.map(nameOf).join(", ")}</p>` : ""}
+    <div class="dd-actions">
+      <button type="button" id="ddMapBtn">${esc(t("seeOnMap"))}</button>
+      <button type="button" id="ddCloseBtn">${esc(t("closeWord"))}</button>
+    </div>`;
+}
+function showDistrictDetail(enName, scroll) {
+  const d = districtsData().find(x => x.en === enName);
+  if (!d) return;
+  selectedDistrict = enName;
+  $("districtDetail").innerHTML = districtDetailHtml(d);
+  $("ddMapBtn").addEventListener("click", () => {
+    showOnMap("district", enName);
+    document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+  });
+  $("ddCloseBtn").addEventListener("click", () => { selectedDistrict = null; $("districtDetail").innerHTML = ""; });
+  if (scroll) $("districtDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function renderDistrictCards() {
+  $("districtCards").innerHTML = FEATURED_DISTRICTS.map(en => {
+    const d = districtsData().find(x => x.en === en) || { en, bn: en, division: "" };
+    const info = DISTRICT_INFO[en], note = DISTRICT_NOTES[en] || {};
+    const div = divisionByEn(d.division);
+    return `<button type="button" class="district-card" data-district-card="${esc(en)}">
+      <span class="dc-img">${note.img ? `<img src="${commonsImg(note.img, 640)}" alt="${esc(nameOf(d))}" loading="lazy" onerror="this.remove()">` : ""}</span>
+      <span class="dc-body"><strong>${esc(nameOf(d))}</strong>
+      <span class="dc-meta">${esc(div ? nameOf(div) : "")} ${esc(t("divisionWord"))}${info ? ` · ${esc(fmtPop(info[1]))} · ${bnNum(info[0].toLocaleString("en-IN"))} ${esc(t("sqKm"))}` : ""}</span>
+      <span class="dc-more">${esc(t("detailsWord"))} →</span></span></button>`;
+  }).join("");
+  $("districtCards").querySelectorAll("[data-district-card]").forEach(btn =>
+    btn.addEventListener("click", () => showDistrictDetail(btn.dataset.districtCard, true)));
+}
+
 /* ---------- Map ---------- */
 let map = null, markerLayer = null, mapLevel = "division";
 function initMap() {
   if (typeof L === "undefined") { $("mapStatus").textContent = t("mapOffline"); return; }
-  map = L.map("bdMap", { scrollWheelZoom: true }).setView([23.7, 90.4], 7);
+  map = L.map("bdMap", { scrollWheelZoom: false }).setView([23.7, 90.4], 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
@@ -562,7 +926,7 @@ async function loadGeoData() {
     $("mapStatus").textContent = t("mapOffline");
   }
   $("statUpazilas").textContent = bnNum(upazilas.length >= 400 ? upazilas.length : 495);
-  renderMap(); renderDistricts($("districtFilter").value);
+  renderMap(); renderDistrictCards(); renderDistricts($("districtFilter").value); if (selectedDistrict) showDistrictDetail(selectedDistrict, false);
 }
 
 /* ---------- Q&A ---------- */
@@ -655,9 +1019,13 @@ document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click"
 /* ---------- Boot ---------- */
 function renderAll() {
   renderTimeline(); renderFacts(); renderCulture(); renderTourism();
+  renderDistrictCards();
   renderDistricts($("districtFilter").value); renderPeople($("peopleFilter").value); renderFaq();
+  renderToday();
+  if (selectedDistrict) showDistrictDetail(selectedDistrict, false);
   if (map) renderMap();
 }
 applyLang();
 initMap();
 loadGeoData();
+loadToday();
