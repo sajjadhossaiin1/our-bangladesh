@@ -160,3 +160,81 @@ Fajr 05:20, Dhuhr 12:02, Asr 15:47, Maghrib 17:23, Isha 18:43; Open-Meteo
 returned HTTP 429 (daily limit) from the shared build network IP, so the
 wttr.in fallback was added and tested (Dhaka 19°C at test time). Visitors
 on their own networks use Open-Meteo directly.
+
+## Upgrade 2 (2027-01-01 night) — many more people, multi-page like Wikipedia
+
+Sajjad's directions: far more famous people with biographies opening inside;
+all Bangladesh information from Wikipedia; NOT everything on one page —
+clicking a category/person/district/topic opens its own page, with
+similar/related items at the bottom; searching one thing takes you to
+its page.
+
+- **Famous people 27 → 104** across politics & freedom fighters (21,
+  incl. all seven Bir Sreshtho), literature (22), science & education (9),
+  arts/music/film (19), sports (12), social work (13), historical figures
+  (7), plus a Women Pioneers filter (16). Every person: BN+EN card bio +
+  longer biography, years, category, home district where known.
+- **Multi-page hash routing** (GitHub Pages static compatible, shareable
+  URLs, breadcrumb + back button): `#/` home, `#/people`,
+  `#/person/<slug>`, `#/districts`, `#/district/<slug>`,
+  `#/division/<slug>`, `#/topic/<slug>`. Related links inside pages
+  (person → district/category, district → division + famous people from
+  there, topic → related topics). **Every detail page ends with a
+  Similar/Related (একই রকম আরও) section.**
+- **Search goes to the page:** exact match (person/district/division/
+  topic, BN or EN) navigates straight there; other matches are shown as
+  a tappable suggestion list (live dropdown while typing, e.g. "জিয়া" →
+  জিয়াউর রহমান / খালেদা জিয়া / তারেক রহমান). Aliases/short names
+  (বঙ্গবন্ধু, জাতীয় কবি, তারেক জিয়া…) and family-relation queries
+  ("জিয়াউর রহমানের স্ত্রী", "wife of Ziaur Rahman", "খালেদা জিয়ার ছেলে")
+  resolve to the right person's page.
+  clickable page links above the local/AI answers.
+- **Category filter chips + search** for people, on home (12-card preview
+  + view-all) and on the `#/people` page.
+- **Expanded Wikipedia/Banglapedia content (CC BY-SA):** history timeline
+  10 → 23 entries (ancient Bengal to 2024), geography/national-symbol
+  facts 16 → 28, culture 8 → 14, tourism 12 → 20, FAQ 8 → 16, plus 19
+  topic pages: history, geography, culture, tourism, economy, education,
+  sports, government & constitution, Liberation War 1971, Language
+  Movement 1952, national symbols, rivers, festivals, food, transport,
+  agriculture, environment & climate, people & ethnic groups, Bangla
+  language & literature — each BN+EN with key points and related-topic
+  links. River/festival facts cross-checked against Banglapedia and
+  Wikipedia (Jan 2027).
+- **Portraits:** 74 of 104 people have a real Wikimedia Commons portrait;
+  each file was found via the Wikipedia API and licence-checked on
+  Commons (CC / public domain / CC0 / GFDL / OGL) and verified HTTP 200
+  image via Special:FilePath. The other 30 use an initials avatar.
+  Never AI images. Famous People card photo remains Khaleda Zia.
+
+Skills used for this upgrade (from Sajjad's scanned collections, read and
+verified before use): **frontend-design** and **frontend-ui-engineering**
+(design system), **webapp-testing**
+(`advanced-skills/anthropics_skills/skills/webapp-testing` — its
+`with_server.py` helper ran the local server for HTTP checks; a Playwright
+browser test script was written following the skill, but the Chromium
+download failed in this environment, so route/render tests were run with
+a Node DOM stub instead), and **seo-audit**
+(`advanced-skills/coreyhaines31_marketingskills/skills/seo-audit`).
+
+SEO basics applied for Google discovery: descriptive title/meta
+description (BN+EN), canonical URL, `robots` meta, Open Graph/Twitter
+cards, JSON-LD `WebSite` schema with SearchAction (`?q=` search works),
+`robots.txt` and `sitemap.xml`. Note: hash-routed pages (`#/person/...`)
+are not separately indexable by Google; the homepage carries the
+indexable content. `robots.txt` and `sitemap.xml` are new files — they
+must be included in the next GitHub push.
+
+- **SEO (Jan 2027):** BN+EN title/meta description/keywords, canonical,
+  Open Graph (+locale bn_BD/en_US) and Twitter cards with real photo,
+  JSON-LD graph (Organization + WebSite with SearchAction + WebPage
+  about Bangladesh), `robots.txt`, `sitemap.xml` (homepage, daily),
+  per-view dynamic title/description/OG for person/district/division/
+  topic pages, semantic headings (single H1), internal linking via
+  related/similar sections, lazy-loaded images, preconnect hints.
+  Honest limit: hash-routed pages are not separately indexable by
+  Google; ranking depends on content, links and time — no site can be
+  guaranteed top position. **Remaining:** submit the site in Google
+  Search Console (needs Sajjad's Google login): add property
+  ourbangladesh.cv, verify ownership (DNS TXT record at ola.cv or the
+  HTML tag method), submit sitemap.xml, and request indexing.

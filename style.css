@@ -243,6 +243,49 @@ button{cursor:pointer}
 .district-detail .dd-actions button{border:1px solid var(--green);background:#fff;color:var(--green-dark);border-radius:999px;padding:.45rem 1.2rem;font-weight:700}
 @media (max-width:1020px){.today-grid{grid-template-columns:1fr}}
 
+/* Multi-page views, people filters, related sections */
+.people-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 .4rem}
+.people-chip{border:1px solid var(--green);background:#fff;color:var(--green-dark);border-radius:999px;padding:.35rem .95rem;font-weight:600}
+.people-chip.active{background:var(--green);color:#fff}
+.people-count{color:var(--muted);font-weight:600;margin:.3rem 0 1rem}
+.person-link{display:block;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.person-link:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.person-cat{display:inline-block;background:var(--green-soft);color:var(--green-dark);border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:700;margin-left:.4rem}
+.read-more{display:inline-block;margin-top:.6rem;color:var(--green);font-weight:700}
+.view-all-btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.6rem 1.6rem;margin-top:1.2rem}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.topic-card{display:flex;flex-direction:column;gap:.15rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-decoration:none;color:inherit}
+.topic-card:hover{box-shadow:var(--shadow)}
+.topic-card strong{color:var(--green-dark);font-size:1.1rem}
+.topic-card small{color:var(--muted)}
+.page-wrap{padding:1.4rem 0 3rem}
+.page-title{font-family:"Noto Serif Bengali","Hind Siliguri",serif;color:var(--green-dark);font-size:clamp(1.8rem,4vw,2.6rem);margin:.4rem 0}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;color:var(--muted);margin-bottom:1.2rem;font-weight:600}
+.breadcrumb a{color:var(--green);text-decoration:none}
+.back-btn{border:1px solid var(--green);background:#fff;color:var(--green-dark);border-radius:999px;padding:.3rem 1rem;font-weight:700;margin-right:.4rem}
+.detail-page{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.detail-page h1{font-family:"Noto Serif Bengali","Hind Siliguri",serif;color:var(--green-dark);font-size:clamp(1.9rem,4.5vw,2.8rem);margin:.2rem 0}
+.detail-head{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.detail-photo{position:relative;overflow:hidden;width:160px;height:160px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:3.4rem;font-weight:800;font-family:"Noto Serif Bengali",serif;flex-shrink:0}
+.detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.detail-sub{color:var(--red);font-weight:700;font-size:1.05rem;margin:.2rem 0}
+.detail-meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.meta-chip{background:var(--green-soft);color:var(--green-dark);border-radius:999px;padding:.2rem .8rem;font-weight:700;text-decoration:none;font-size:.9rem}
+.detail-lead{font-size:1.12rem}
+.topic-points li{margin:.35rem 0}
+.related{margin-top:2.2rem}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.related-card{display:flex;flex-direction:column;gap:.2rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;text-decoration:none;color:inherit}
+.related-card:hover{box-shadow:var(--shadow)}
+.related-card img{width:100%;height:120px;object-fit:cover;object-position:top center;border-radius:10px}
+.related-card strong{color:var(--green-dark)}
+.related-card small{color:var(--muted)}
+.search-links{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+.search-link{display:flex;justify-content:space-between;gap:1rem;background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;text-decoration:none;color:inherit}
+.search-link small{color:var(--muted)}
+.district-chip{text-decoration:none}
+@media (max-width:560px){.detail-photo{width:110px;height:110px;font-size:2.4rem}.detail-page{padding:1.1rem}}
+
 /* Latest news / updates */
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.2rem}
 .news-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow)}
@@ -251,3 +294,14 @@ button{cursor:pointer}
 .news-date{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:.05rem .8rem;font-size:.85rem;margin:0}
 .news-src{color:var(--muted);font-size:.88rem}
 .news-src a{color:var(--green);font-weight:700}
+
+/* Search suggestions */
+.suggest-wrap { position: relative; }
+.suggest-box { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60;
+  background: #fff; border: 1px solid #d8e2dc; border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,60,35,.18); overflow: hidden; text-align: left; }
+.suggest-item { display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  padding: 11px 14px; color: #123528; text-decoration: none; border-bottom: 1px solid #eef3f0; }
+.suggest-item:last-child { border-bottom: none; }
+.suggest-item:hover, .suggest-item:focus { background: #eef7f1; }
+.suggest-item small { color: #5b7267; white-space: nowrap; }
