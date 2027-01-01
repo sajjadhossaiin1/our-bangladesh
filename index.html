@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Bangladesh | আমাদের বাংলাদেশ</title>
+<meta name="description" content="বাংলাদেশের ইতিহাস, ভূগোল, ম্যাপ, ৬৪ জেলা, সংস্কৃতি, পর্যটন, বিখ্যাত মানুষ ও প্রশ্নোত্তর — Bangla and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23006a4e'/%3E%3Ccircle cx='46' cy='50' r='26' fill='%23f42a41'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Our Bangladesh home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-text"><strong>Our Bangladesh</strong><small data-i18n="brandSub">আমাদের বাংলাদেশ</small></span>
+    </a>
+    <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav" class="main-nav" aria-label="Main">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#history" data-i18n="navHistory">History</a>
+      <a href="#geography" data-i18n="navGeography">Geography</a>
+      <a href="#map" data-i18n="navMap">Map</a>
+      <a href="#districts" data-i18n="navDistricts">Districts</a>
+      <a href="#culture" data-i18n="navCulture">Culture</a>
+      <a href="#tourism" data-i18n="navTourism">Tourism</a>
+      <a href="#people" data-i18n="navPeople">Famous People</a>
+      <a href="#qa" data-i18n="navQa">Q&amp;A</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+      <button id="langBn" class="lang-btn active" type="button">বাংলা</button>
+      <button id="langEn" class="lang-btn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="hero-kicker" data-i18n="heroKicker">জানুন · খুঁজুন · আবিষ্কার করুন</p>
+      <h1 data-i18n="heroTitle">আমাদের বাংলাদেশ</h1>
+      <p class="hero-sub" data-i18n="heroSub">ইতিহাস, ভূগোল, সংস্কৃতি ও মানুষের গল্প — এক ঠিকানায়</p>
+      <form id="heroSearchForm" class="hero-search" role="search">
+        <label class="sr-only" for="heroSearchInput" data-i18n="searchLabel">বাংলাদেশ সম্পর্কে প্রশ্ন করুন</label>
+        <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-ph="searchPlaceholder" placeholder="বাংলাদেশ সম্পর্কে প্রশ্ন করুন...">
+        <button type="submit" data-i18n="searchBtn">খুঁজুন</button>
+      </form>
+      <div class="hero-chips">
+        <span data-i18n="popular">জনপ্রিয়:</span>
+        <button type="button" class="chip" data-query-bn="ঢাকা" data-query-en="Dhaka">ঢাকা</button>
+        <button type="button" class="chip" data-query-bn="সুন্দরবন" data-query-en="Sundarbans">সুন্দরবন</button>
+        <button type="button" class="chip" data-query-bn="কক্সবাজার" data-query-en="Cox's Bazar">কক্সবাজার</button>
+        <button type="button" class="chip" data-query-bn="মুক্তিযুদ্ধ কবে হয়েছিল?" data-query-en="When was the Liberation War?">মুক্তিযুদ্ধ</button>
+      </div>
+      <p class="hero-caption" data-i18n="heroCaption">রাতারগুল জলাবন, সিলেট</p>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="Bangladesh at a glance">
+    <div class="stat"><strong>৮</strong><span data-i18n="statDivisions">বিভাগ</span></div>
+    <div class="stat"><strong>৬৪</strong><span data-i18n="statDistricts">জেলা</span></div>
+    <div class="stat"><strong id="statUpazilas">৪৯৫</strong><span data-i18n="statUpazilas">উপজেলা</span></div>
+    <div class="stat"><strong>১,৪৭,৫৭০</strong><span data-i18n="statArea">বর্গ কিমি আয়তন</span></div>
+    <div class="stat"><strong>১৯৭১</strong><span data-i18n="statIndependence">স্বাধীনতা</span></div>
+  </section>
+
+  <section id="map" class="section wrap">
+    <p class="section-tag" data-i18n="mapTag">ইন্টারঅ্যাক্টিভ ম্যাপ</p>
+    <h2 data-i18n="mapTitle">বাংলাদেশের ম্যাপ</h2>
+    <p class="section-lead" data-i18n="mapLead">আপনার বিভাগ, জেলা ও উপজেলা খুঁজে বের করুন — zoom করে কাছ থেকে দেখুন।</p>
+    <div class="map-layout">
+      <div class="map-box">
+        <div id="bdMap" role="application" aria-label="Bangladesh map"></div>
+        <p id="mapStatus" class="map-status" role="status"></p>
+      </div>
+      <aside class="map-panel">
+        <div class="map-tabs" role="tablist" aria-label="Map level">
+          <button type="button" class="map-tab active" data-level="division" role="tab" aria-selected="true" data-i18n="tabDivision">বিভাগ</button>
+          <button type="button" class="map-tab" data-level="district" role="tab" aria-selected="false" data-i18n="tabDistrict">জেলা</button>
+          <button type="button" class="map-tab" data-level="upazila" role="tab" aria-selected="false" data-i18n="tabUpazila">উপজেলা</button>
+        </div>
+        <label class="sr-only" for="mapSearch" data-i18n="mapSearchLabel">জায়গা খুঁজুন</label>
+        <input id="mapSearch" type="search" list="placeList" autocomplete="off" data-i18n-ph="mapSearchPlaceholder" placeholder="বিভাগ / জেলা / উপজেলা খুঁজুন...">
+        <datalist id="placeList"></datalist>
+        <div id="mapInfo" class="map-info"></div>
+        <h3 id="mapListTitle" class="map-list-title"></h3>
+        <ul id="mapList" class="map-list"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap categories">
+    <h2 class="center" data-i18n="catTitle">বিষয় অনুযায়ী খুঁজুন</h2>
+    <p class="section-lead center" data-i18n="catLead">বাংলাদেশ সম্পর্কে সব তথ্য এখন আপনার হাতের মুঠোয়</p>
+    <div class="cat-grid">
+      <a class="cat-card" href="#history"><span class="cat-img cat-history"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/National%20Martyrs%E2%80%99%20Memorial%2008.jpg?width=640" alt="জাতীয় স্মৃতি সৌধ" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catHistory">ইতিহাস</strong><small>History</small></a>
+      <a class="cat-card" href="#geography"><span class="cat-img cat-geography"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sreemangal_tea_garden_2017-08-20.jpg?width=640" alt="শ্রীমঙ্গলের চা বাগান" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catGeography">ভূগোল</strong><small>Geography</small></a>
+      <a class="cat-card" href="#districts"><span class="cat-img cat-districts"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg?width=640" alt="ঢাকা শহর" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catDistricts">৬৪ জেলা</strong><small>64 Districts</small></a>
+      <a class="cat-card" href="#culture"><span class="cat-img cat-culture"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mangal_Shobhajatra_in_Dhaka.jpg?width=640" alt="পহেলা বৈশাখের মঙ্গল শোভাযাত্রা, ঢাকা" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catCulture">সংস্কৃতি</strong><small>Culture</small></a>
+      <a class="cat-card" href="#tourism"><span class="cat-img cat-tourism"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_dusk_at_Cox%27s_Bazar_sea_beach.jpg?width=640" alt="কক্সবাজার সমুদ্রসৈকত" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catTourism">পর্যটন</strong><small>Tourism</small></a>
+      <a class="cat-card" href="#people">
+        <span class="cat-img cat-people" aria-hidden="true">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khaleda%20Zia%20former%20Prime%20Minister%20of%20Bangladesh%20cropped.jpg?width=640" alt="" loading="lazy" onerror="this.remove()">
+        </span>
+        <strong data-i18n="catPeople">বিখ্যাত মানুষ</strong><small>Famous People</small>
+      </a>
+      <a class="cat-card" href="#qa"><span class="cat-img cat-qa"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Curzon%20Hall%2C%20Dhaka%20University%2006.jpg?width=640" alt="কার্জন হল, ঢাকা বিশ্ববিদ্যালয়" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catQa">প্রশ্নোত্তর</strong><small>Q&amp;A</small></a>
+    </div>
+  </section>
+
+  <section id="history" class="section wrap">
+    <h2 data-i18n="historyTitle">ইতিহাস</h2>
+    <p class="section-lead" data-i18n="historyLead">প্রাচীন বঙ্গ থেকে স্বাধীন বাংলাদেশ — গুরুত্বপূর্ণ মুহূর্তগুলো।</p>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section id="geography" class="section section-alt">
+    <div class="wrap">
+      <h2 data-i18n="geoTitle">ভূগোল ও জাতীয় পরিচয়</h2>
+      <p class="section-lead" data-i18n="geoLead">নদীমাতৃক বাংলাদেশের ভূমি, নদী, প্রকৃতি ও জাতীয় প্রতীক।</p>
+      <div id="factGrid" class="fact-grid"></div>
+    </div>
+  </section>
+
+  <section id="districts" class="section wrap">
+    <h2 data-i18n="districtsTitle">৬৪ জেলা</h2>
+    <p class="section-lead" data-i18n="districtsLead">বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে ম্যাপে দেখা যাবে।</p>
+    <label class="sr-only" for="districtFilter" data-i18n="districtFilterLabel">জেলা খুঁজুন</label>
+    <input id="districtFilter" class="filter-input" type="search" autocomplete="off" data-i18n-ph="districtFilterPlaceholder" placeholder="জেলার নাম লিখুন...">
+    <div id="districtGrid"></div>
+  </section>
+
+  <section id="culture" class="section section-alt">
+    <div class="wrap">
+      <h2 data-i18n="cultureTitle">সংস্কৃতি</h2>
+      <p class="section-lead" data-i18n="cultureLead">ভাষা, উৎসব, খাবার, পোশাক ও লোকসংস্কৃতি।</p>
+      <div id="cultureGrid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <section id="tourism" class="section wrap">
+    <h2 data-i18n="tourismTitle">পর্যটন</h2>
+    <p class="section-lead" data-i18n="tourismLead">বাংলাদেশের বিখ্যাত দর্শনীয় স্থান।</p>
+    <div id="tourismGrid" class="card-grid"></div>
+  </section>
+
+  <section id="people" class="section section-alt">
+    <div class="wrap">
+      <h2 data-i18n="peopleTitle">বিখ্যাত মানুষ</h2>
+      <p class="section-lead" data-i18n="peopleLead">বাংলাদেশের বিখ্যাত ব্যক্তিদের সংক্ষিপ্ত জীবনী।</p>
+      <label class="sr-only" for="peopleFilter" data-i18n="peopleFilterLabel">বিখ্যাত মানুষ খুঁজুন</label>
+      <input id="peopleFilter" class="filter-input" type="search" autocomplete="off" data-i18n-ph="peopleFilterPlaceholder" placeholder="নাম লিখুন...">
+      <div id="peopleGrid" class="people-grid"></div>
+    </div>
+  </section>
+
+  <section id="qa" class="section wrap">
+    <h2 data-i18n="qaTitle">প্রশ্নোত্তর</h2>
+    <p class="section-lead" data-i18n="qaLead">বাংলাদেশ সম্পর্কে যেকোনো প্রশ্ন করুন — উত্তর এখানেই পাবেন।</p>
+    <form id="qaForm" class="qa-form">
+      <label class="sr-only" for="qaInput" data-i18n="qaLabel">আপনার প্রশ্ন</label>
+      <input id="qaInput" type="text" autocomplete="off" data-i18n-ph="qaPlaceholder" placeholder="যেমন: বাংলাদেশের জাতীয় ফল কী?">
+      <button type="submit" data-i18n="qaBtn">উত্তর খুঁজুন</button>
+    </form>
+    <div id="qaResult" class="qa-result" aria-live="polite"></div>
+    <h3 data-i18n="faqTitle">সাধারণ প্রশ্ন</h3>
+    <div id="faqList" class="faq-list"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Our Bangladesh</strong>
+      <p data-i18n="footerText">বাংলাদেশ সম্পর্কে জানার এক ঠিকানা — ourbangladesh.cv</p>
+    </div>
+    <p class="footer-credit" data-i18n="footerCredit">ম্যাপ: OpenStreetMap · সব ছবি রিয়েল, ট্রাস্টেড সোর্স Wikimedia Commons থেকে · বিভাগ/জেলা/উপজেলা তথ্য: উন্মুক্ত বাংলাদেশ ভূ-তথ্য</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
