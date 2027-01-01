@@ -321,6 +321,40 @@ function districtsData() {
 }
 function divisionByEn(en) { return DIVISIONS.find(d => d.en === en); }
 
+/* ---------- Date bar: Bangla + English dates together ---------- */
+/* Bangladesh revised calendar: 1 Boishakh = 14 April; first 5 months
+   (Boishakh–Bhadro) 31 days, next 7 months (Ashwin–Chaitro) 30 days,
+   Falgun gets one extra day (31) in a Gregorian leap year. */
+const BN_MONTHS = ["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+const BN_WEEKDAYS = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const EN_WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const toBnDigits = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const isLeapYear = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
+function bengaliDate(date) {
+  const gy = date.getFullYear();
+  const newYear = new Date(gy, 3, 14); // 14 April
+  const by = date >= newYear ? gy - 593 : gy - 594; // Bengali year (sal)
+  const start = new Date(by + 593, 3, 14);
+  const day = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000);
+  const lengths = [31,31,31,31,31,30,30,30,30,30, isLeapYear(by + 594) ? 31 : 30, 30];
+  let rest = day, month = 0;
+  while (rest >= lengths[month]) { rest -= lengths[month]; month++; }
+  return { day: rest + 1, month, year: by };
+}
+
+function renderDateBar() {
+  const now = new Date();
+  const bd = bengaliDate(now);
+  const bnText = `${BN_WEEKDAYS[now.getDay()]}, ${toBnDigits(bd.day)} ${BN_MONTHS[bd.month]} ${toBnDigits(bd.year)} বঙ্গাব্দ`;
+  const enText = `${EN_WEEKDAYS[now.getDay()]}, ${now.getDate()} ${EN_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+  // Both dates always shown together; selected language comes first.
+  $("dateBn").textContent = lang === "bn" ? bnText : enText;
+  $("dateEn").textContent = lang === "bn" ? enText : bnText;
+}
+setInterval(renderDateBar, 60000); // keep correct across midnight
+
 /* ---------- Language ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
@@ -334,6 +368,7 @@ function applyLang() {
     if (chip.dataset.queryBn === "কক্সবাজার" && lang === "en") chip.textContent = "Cox's Bazar";
   });
   $("statUpazilas").textContent = bnNum(upazilas.length >= 400 ? upazilas.length : 495);
+  renderDateBar();
   renderAll();
 }
 $("langBn").addEventListener("click", () => { lang = "bn"; localStorage.setItem("ob-lang", lang); applyLang(); });
