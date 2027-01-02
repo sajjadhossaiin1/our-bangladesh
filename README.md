@@ -259,6 +259,14 @@ richer fields: `slug`, `detailBn/detailEn` (longer full detail;
 falls back to body), and `tags: [...]` to improve related-post
 matching. Never invent facts; keep the source link on every post.
 
+Trusted news sources for hourly updates include **Jamuna TV**
+(https://www.jamuna.tv — Sajjad asked on 2 Jan 2027 to take its
+new and old items so they can be found via site search), The
+Business Standard (TBS) and other established Bangladeshi outlets.
+Write summaries in our own words in Bangla + English with the
+source named and linked — never copy articles verbatim or scrape
+a whole archive.
+
 ## Page structure — home is only an index (2027-01-02)
 
 Sajjad asked that everything not be on one page: tapping a topic must open
