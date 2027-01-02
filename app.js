@@ -1010,7 +1010,7 @@ const I18N = {
     areaWord:"আয়তন", sqKm:"বর্গ কিমি", detailsWord:"বিস্তারিত জানুন", seeOnMap:"ম্যাপে দেখুন", closeWord:"বন্ধ করুন",
     notFound:"কিছু পাওয়া যায়নি।", askFirst:"আগে একটি প্রশ্ন লিখুন।",
     readBio:"জীবনী পড়ুন", peopleWord:"জন", backWord:"পেছনে", homeWord:"হোম", similarWord:"একই রকম আরও",
-    peopleFromHere:"এই এলাকার বিখ্যাত মানুষ", topicWord:"বিষয়", photoWord:"ছবি", viewAllPeople:"সব বিখ্যাত মানুষ দেখুন",
+    peopleFromHere:"এই এলাকার বিখ্যাত মানুষ", topicWord:"বিষয়", photoWord:"ছবি", viewAllPeople:"সব বিখ্যাত মানুষ দেখুন", viewAllNews:"সব খবর দেখুন",
     moreTitle:"আরও জানুন", moreLead:"অর্থনীতি, শিক্ষা, খেলা, সরকারসহ বাংলাদেশের সব বিষয় — প্রতিটি বিষয়ের আলাদা পেজ।",
     searchPages:"পেজে যান", newsTag:"সর্বশেষ হালনাগাদ", newsTitle:"বাংলাদেশের নতুন খবর",
     newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন", readFull:"পুরো খবর পড়ুন", allNews:"সব খবর", newsDetailNote:"এই পোস্টের সব বিস্তারিত এখানে দেওয়া হলো। আরও তথ্যের জন্য সূত্রের লিংকে যান।"
@@ -1061,7 +1061,7 @@ const I18N = {
     areaWord:"Area", sqKm:"sq km", detailsWord:"Details", seeOnMap:"See on map", closeWord:"Close",
     notFound:"Nothing found.", askFirst:"Please write a question first.",
     readBio:"Read biography", peopleWord:"people", backWord:"Back", homeWord:"Home", similarWord:"Similar / Related",
-    peopleFromHere:"Famous people from here", topicWord:"Topic", photoWord:"Photo", viewAllPeople:"See all famous people",
+    peopleFromHere:"Famous people from here", topicWord:"Topic", photoWord:"Photo", viewAllPeople:"See all famous people", viewAllNews:"See all news",
     moreTitle:"Know More", moreLead:"Economy, education, sports, government and more — every topic has its own page.",
     searchPages:"Go to page", newsTag:"Latest updates", newsTitle:"Latest Bangladesh News",
     newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source", readFull:"Read the full post", allNews:"All news", newsDetailNote:"All the details of this post are given here. For more, follow the source link."
@@ -1166,7 +1166,7 @@ function newsCard(n) {
 }
 function renderNews() {
   const grid = $("newsGrid"); if (!grid) return;
-  grid.innerHTML = NEWS.map(newsCard).join("");
+  grid.innerHTML = NEWS.slice(0, 6).map(newsCard).join(""); // home: latest headlines only
 }
 
 let lang = localStorage.getItem("ob-lang") || "bn";
@@ -1248,6 +1248,7 @@ $("mainNav").addEventListener("click", e => { if (e.target.tagName === "A") $("m
 
 /* ---------- Content rendering ---------- */
 function renderTimeline() {
+  if (!$("timeline")) return;
   $("timeline").innerHTML = TIMELINE.map(row => {
     const year = lang === "bn" ? row[1] : row[0], title = lang === "bn" ? row[3] : row[2], body = lang === "bn" ? row[5] : row[4];
     const photo = row[6] ? `<img class="timeline-photo" src="${commonsImg(row[6], 900)}" alt="${esc(title)}" loading="lazy" onerror="this.remove()">` : "";
@@ -1255,18 +1256,22 @@ function renderTimeline() {
   }).join("");
 }
 function renderFacts() {
+  if (!$("factGrid")) return;
   $("factGrid").innerHTML = FACTS.map(f =>
     `<div class="fact">${f[4] ? `<img class="fact-photo" src="${commonsImg(f[4], 640)}" alt="${esc(lang === "bn" ? f[1] : f[0])}" loading="lazy" onerror="this.remove()">` : ""}<strong>${esc(lang === "bn" ? f[1] : f[0])}</strong><span>${esc(lang === "bn" ? f[3] : f[2])}</span></div>`).join("");
 }
 function renderCulture() {
+  if (!$("cultureGrid")) return;
   $("cultureGrid").innerHTML = CULTURE.map(c =>
     `<article class="info-card">${cardPhoto(c[4], lang === "bn" ? c[1] : c[0])}<h3>${esc(lang === "bn" ? c[1] : c[0])}</h3><p>${esc(lang === "bn" ? c[3] : c[2])}</p></article>`).join("");
 }
 function renderTourism() {
+  if (!$("tourismGrid")) return;
   $("tourismGrid").innerHTML = TOURISM.map(c =>
     `<article class="info-card">${cardPhoto(c[6], lang === "bn" ? c[1] : c[0])}<span class="place">${esc(lang === "bn" ? c[3] : c[2])}</span><h3>${esc(lang === "bn" ? c[1] : c[0])}</h3><p>${esc(lang === "bn" ? c[5] : c[4])}</p></article>`).join("");
 }
 function renderDistricts(filter) {
+  if (!$("districtGrid")) return;
   const q = (filter || "").trim().toLowerCase();
   const dists = districtsData().filter(d => !q || d.en.toLowerCase().includes(q) || d.bn.includes(q));
   $("districtGrid").innerHTML = DIVISIONS.map(div => {
@@ -1280,11 +1285,12 @@ function renderDistricts(filter) {
     btn.addEventListener("click", () => { location.hash = "#/district/" + slugify(btn.dataset.district); }));
 }
 function renderFaq() {
+  if (!$("faqList")) return;
   $("faqList").innerHTML = FAQ.map(f =>
     `<details><summary>${esc(lang === "bn" ? f[1] : f[0])}</summary><p>${esc(lang === "bn" ? f[3] : f[2])}</p></details>`).join("");
 }
-$("districtFilter").addEventListener("input", e => renderDistricts(e.target.value));
-$("peopleFilter").addEventListener("input", e => { peopleQuery = e.target.value; renderPeople(); });
+$("districtFilter") && $("districtFilter").addEventListener("input", e => renderDistricts(e.target.value));
+$("peopleFilter") && $("peopleFilter").addEventListener("input", e => { peopleQuery = e.target.value; renderPeople(); });
 
 
 /* ---------- District facts: [area km2, population 2022 census] ----------
@@ -1572,12 +1578,13 @@ function showDistrictDetail(enName, scroll) {
   $("districtDetail").innerHTML = districtDetailHtml(d);
   $("ddMapBtn").addEventListener("click", () => {
     showOnMap("district", enName);
-    document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+    location.hash = "#/map"; setTimeout(() => showOnMap("district", enName), 80);
   });
   $("ddCloseBtn").addEventListener("click", () => { selectedDistrict = null; $("districtDetail").innerHTML = ""; });
   if (scroll) $("districtDetail").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function renderDistrictCards() {
+  if (!$("districtCards")) return;
   $("districtCards").innerHTML = FEATURED_DISTRICTS.map(en => {
     const d = districtsData().find(x => x.en === en) || { en, bn: en, division: "" };
     const info = DISTRICT_INFO[en], note = DISTRICT_NOTES[en] || {};
@@ -1595,7 +1602,9 @@ function renderDistrictCards() {
 /* ---------- Map ---------- */
 let map = null, markerLayer = null, mapLevel = "division";
 function initMap() {
-  if (typeof L === "undefined") { $("mapStatus").textContent = t("mapOffline"); return; }
+  if (!$("bdMap")) return;
+  if (typeof L === "undefined") { if ($("mapStatus")) $("mapStatus").textContent = t("mapOffline"); return; }
+  if (map) { map.remove(); map = null; }
   map = L.map("bdMap", { scrollWheelZoom: false }).setView([23.7, 90.4], 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -1643,6 +1652,7 @@ function renderMap() {
   buildPlaceList();
 }
 function renderMapList() {
+  if (!$("mapList")) return;
   const items = [...placesFor(mapLevel)].sort((a, b) => a.en.localeCompare(b.en));
   $("mapListTitle").textContent = mapLevel === "division" ? t("divisionsList") :
     mapLevel === "district" ? t("districtsList") : `${t("upazilasList")} (${bnNum(items.length)})`;
@@ -1663,10 +1673,12 @@ function buildPlaceList() {
     ...districtsData().map(d => ({ label: `${d.bn} / ${d.en}`, level: "district", en: d.en })),
     ...upazilas.map(u => ({ label: `${u.bn} / ${u.en}`, level: "upazila", en: u.en }))
   ];
+  if (!$("placeList") || !$("mapSearch")) return;
   $("placeList").innerHTML = all.map(p => `<option value="${esc(p.label)}"></option>`).join("");
   $("mapSearch").dataset.places = JSON.stringify(all);
 }
 function selectPlace(level, item, fly) {
+  if (!$("mapInfo")) return;
   $("mapInfo").dataset.touched = "1";
   $("mapInfo").innerHTML = `<strong>${esc(nameOf(item))}</strong> (${esc(otherName(item))})<br>${esc(placeInfo(level, item))}`;
   if (map && typeof item.lat === "number") {
@@ -1692,9 +1704,11 @@ function setMapLevel(level) {
   delete $("mapInfo").dataset.touched;
   renderMap();
 }
+function bindMapControls() {
 document.querySelectorAll(".map-tab").forEach(tab =>
   tab.addEventListener("click", () => setMapLevel(tab.dataset.level)));
-$("mapSearch").addEventListener("change", e => {
+const ms = $("mapSearch"); if (!ms) return;
+ms.addEventListener("change", e => {
   const value = e.target.value.trim();
   let places = [];
   try { places = JSON.parse(e.target.dataset.places || "[]"); } catch (_) { places = []; }
@@ -1702,10 +1716,11 @@ $("mapSearch").addEventListener("change", e => {
     places.find(p => p.label.toLowerCase().includes(value.toLowerCase()) && value.length > 1);
   if (hit) showOnMap(hit.level, hit.en);
 });
+}
 
 /* Load full open geo data (all upazilas) when online */
 async function loadGeoData() {
-  $("mapStatus").textContent = t("mapLoading");
+  if ($("mapStatus")) $("mapStatus").textContent = t("mapLoading");
   try {
     const [divRes, distRes, upaRes] = await Promise.all([
       fetch(`${GEO_API}/divisions.json`), fetch(`${GEO_API}/districts.json`), fetch(`${GEO_API}/upazilas.json`)
@@ -1720,12 +1735,12 @@ async function loadGeoData() {
     if (Array.isArray(upas) && upas.length > 400) {
       upazilas = upas.map(u => ({ en: u.name, bn: u.bn_name, district: distName(u.district_id), lat: u.lat, lon: u.lon }));
     }
-    $("mapStatus").textContent = `${t("mapLoaded")} (${bnNum(upazilas.length)} ${t("tabUpazila")})`;
+    if ($("mapStatus")) $("mapStatus").textContent = `${t("mapLoaded")} (${bnNum(upazilas.length)} ${t("tabUpazila")})`;
   } catch (_) {
-    $("mapStatus").textContent = t("mapOffline");
+    if ($("mapStatus")) $("mapStatus").textContent = t("mapOffline");
   }
   $("statUpazilas").textContent = bnNum(upazilas.length >= 400 ? upazilas.length : 495);
-  renderMap(); renderDistrictCards(); renderDistricts($("districtFilter").value); if (location.hash.startsWith("#/district/")) route();
+  renderMap(); renderDistrictCards(); renderDistricts($("districtFilter") ? $("districtFilter").value : ""); if (location.hash.startsWith("#/district/")) route();
 }
 
 function renderMore() {
@@ -1776,7 +1791,9 @@ function renderPeople() {
   const count = $("peopleCount");
   if (count) count.textContent = `${bnNum(list.length)} / ${bnNum(PEOPLE.length)} ${t("peopleWord")}`;
   const home = $("peopleGrid");
-  if (home) home.innerHTML = list.slice(0, 12).map(personCard).join("") || `<p>${esc(t("notFound"))}</p>`;
+  if (home) home.innerHTML = PEOPLE.slice(0, 8).map(p => `<a class="person person-link person-mini" href="#/person/${p.slug}">
+    <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <h3>${esc(nameOf(p))}</h3><span class="years">${esc(bnNum(p.years))}</span></a>`).join("");
   const page = $("peoplePageGrid");
   if (page) page.innerHTML = list.map(personCard).join("") || `<p>${esc(t("notFound"))}</p>`;
   document.querySelectorAll("[data-people-cat]").forEach(btn =>
@@ -1845,6 +1862,7 @@ function showHome(anchor) {
     const el = document.getElementById(anchor);
     if (el) { el.scrollIntoView(); return; }
   }
+  window.scrollTo({ top: 0 });
 }
 function personPage(p) {
   setSeo(`${nameOf(p)} (${bnNum(p.years)}) — ${t("peopleTitle")}`, lang === "bn" ? p.bioBn : p.bioEn, `#/person/${p.slug}`);
@@ -1905,7 +1923,7 @@ function districtPage(d) {
       sub: div ? `${nameOf(div)} ${t("divisionWord")}` : "" })))}`);
   const mapBtn = $("ddMapBtn");
   if (mapBtn) mapBtn.addEventListener("click", () => {
-    location.hash = "#map";
+    location.hash = "#/map";
     setTimeout(() => showOnMap("district", d.en), 60);
   });
   const closeBtn = $("ddCloseBtn");
@@ -2029,6 +2047,60 @@ function newsListPage() {
     <div class="news-grid">${NEWS.map(newsCard).join("")}</div>`);
 }
 
+function mapPage() {
+  setSeo(t("mapTitle"), t("mapLead"), "#/map");
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { label: t("mapTitle") }])}
+    <h1 class="page-title">${esc(t("mapTitle"))}</h1>
+    <p class="section-lead">${esc(t("mapLead"))}</p>
+    <div class="map-layout">
+      <div class="map-box">
+        <div id="bdMap" role="application" aria-label="Bangladesh map"></div>
+        <p id="mapStatus" class="map-status" role="status"></p>
+      </div>
+      <aside class="map-panel">
+        <div class="map-tabs" role="tablist" aria-label="Map level">
+          <button type="button" class="map-tab ${mapLevel === "division" ? "active" : ""}" data-level="division" role="tab" data-i18n="tabDivision">${esc(t("tabDivision"))}</button>
+          <button type="button" class="map-tab ${mapLevel === "district" ? "active" : ""}" data-level="district" role="tab" data-i18n="tabDistrict">${esc(t("tabDistrict"))}</button>
+          <button type="button" class="map-tab ${mapLevel === "upazila" ? "active" : ""}" data-level="upazila" role="tab" data-i18n="tabUpazila">${esc(t("tabUpazila"))}</button>
+        </div>
+        <label class="sr-only" for="mapSearch">${esc(t("mapSearchLabel"))}</label>
+        <input id="mapSearch" type="search" list="placeList" autocomplete="off" placeholder="${esc(t("mapSearchPlaceholder"))}">
+        <datalist id="placeList"></datalist>
+        <div id="mapInfo" class="map-info"></div>
+        <h3 id="mapListTitle" class="map-list-title"></h3>
+        <ul id="mapList" class="map-list"></ul>
+      </aside>
+    </div>
+    ${relatedHtml(t("similarWord"), [
+      { href: "#/districts", title: t("districtsTitle") },
+      { href: "#/topic/geography", title: TOPICS.geography[lang === "bn" ? 1 : 0] },
+      { href: "#/topic/rivers", title: TOPICS.rivers[lang === "bn" ? 1 : 0] }])}`);
+  bindMapControls();
+  initMap();
+  setTimeout(() => { if (map) map.invalidateSize(); }, 80);
+}
+function qaPage() {
+  setSeo(t("qaTitle"), t("qaLead"), "#/qa");
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { label: t("qaTitle") }])}
+    <h1 class="page-title">${esc(t("qaTitle"))}</h1>
+    <p class="section-lead">${esc(t("qaLead"))}</p>
+    <form id="qaForm" class="qa-form">
+      <label class="sr-only" for="qaInput">${esc(t("qaLabel"))}</label>
+      <input id="qaInput" type="text" autocomplete="off" placeholder="${esc(t("qaPlaceholder"))}">
+      <button type="submit">${esc(t("qaBtn"))}</button>
+    </form>
+    <div id="qaResult" class="qa-result" aria-live="polite"></div>
+    <h3>${esc(t("faqTitle"))}</h3>
+    <div id="faqList" class="faq-list"></div>
+    ${relatedHtml(t("similarWord"), Object.keys(TOPICS).slice(0, 4).map(slug => ({
+      href: `#/topic/${slug}`, title: TOPICS[slug][lang === "bn" ? 1 : 0] })))}`);
+  renderFaq();
+  /* qa suggestions attached in qaPage() */
+  $("qaForm").addEventListener("submit", e => { e.preventDefault(); askQuestion($("qaInput").value); });
+}
+
 function route() {
   const hash = location.hash || "#/";
   const m = hash.match(/^#\/(person|district|division|topic|news)\/([a-z0-9-]+)$/);
@@ -2036,6 +2108,8 @@ function route() {
   if (hash === "#/people") { peopleListPage(); return; }
   if (hash === "#/districts") { districtsListPage(); return; }
   if (hash === "#/news") { newsListPage(); return; }
+  if (hash === "#/map") { mapPage(); return; }
+  if (hash === "#/qa") { qaPage(); return; }
   if (m) {
     const [, kind, slug] = m;
     if (kind === "person") { const p = personBySlug(slug); if (p) { personPage(p); return; } }
@@ -2045,7 +2119,11 @@ function route() {
     if (kind === "news") { const n = newsBySlug(slug); if (n) { newsPage(n); return; } }
   }
   if (hash.startsWith("#/")) { showHome(); return; }
-  showHome(hash.slice(1)); // legacy section anchor, e.g. #map, #qa
+  const legacy = { map: "#/map", qa: "#/qa", news: "#/news", people: "#/people", districts: "#/districts",
+    history: "#/topic/history", geography: "#/topic/geography", culture: "#/topic/culture", tourism: "#/topic/tourism" };
+  const anchor = hash.slice(1);
+  if (legacy[anchor]) { location.hash = legacy[anchor]; return; }
+  showHome(anchor);
 }
 window.addEventListener("hashchange", route);
 
@@ -2198,7 +2276,7 @@ async function aiAnswer(question) {
 let lastQuestion = "";
 async function askQuestion(question) {
   const q = (question || "").trim();
-  const box = $("qaResult");
+  const box = $("qaResult"); if (!box) return;
   if (!q) { box.innerHTML = `<div class="answer-box"><p>${esc(t("askFirst"))}</p></div>`; return; }
   lastQuestion = q;
   const targets = searchTargets(q);
@@ -2224,33 +2302,31 @@ async function askQuestion(question) {
     $("qaRetry").addEventListener("click", () => askQuestion(lastQuestion));
   }
 }
-$("qaForm").addEventListener("submit", e => { e.preventDefault(); askQuestion($("qaInput").value); });
+function goAsk(q) {
+  const targets = searchTargets(q);
+  if (targets.length && targets[0].exact) { location.hash = targets[0].href; return; }
+  if (location.hash !== "#/qa") location.hash = "#/qa"; else qaPage();
+  setTimeout(() => { const inp = $("qaInput"); if (inp) inp.value = q; askQuestion(q); }, 60);
+}
 $("heroSearchForm").addEventListener("submit", e => {
   e.preventDefault();
-  const q = $("heroSearchInput").value;
-  $("qaInput").value = q;
-  document.getElementById("qa").scrollIntoView({ behavior: "smooth" });
-  askQuestion(q);
+  goAsk($("heroSearchInput").value);
 });
 document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
-  const q = lang === "bn" ? chip.dataset.queryBn : chip.dataset.queryEn;
-  $("qaInput").value = q;
-  document.getElementById("qa").scrollIntoView({ behavior: "smooth" });
-  askQuestion(q);
+  goAsk(lang === "bn" ? chip.dataset.queryBn : chip.dataset.queryEn);
 }));
 
 /* ---------- Boot ---------- */
 function renderAll() {
   renderTimeline(); renderFacts(); renderCulture(); renderTourism();
   renderDistrictCards();
-  renderDistricts($("districtFilter").value); renderPeople(); renderFaq(); renderMore();
+  renderDistricts($("districtFilter") ? $("districtFilter").value : ""); renderPeople(); renderFaq(); renderMore();
   renderToday(); renderNews();
   if (map) renderMap();
 }
 applyLang();
 route();
 const initialQuery = new URLSearchParams(location.search).get("q");
-if (initialQuery) { $("qaInput").value = initialQuery; askQuestion(initialQuery); }
-initMap();
+if (initialQuery) goAsk(initialQuery);
 loadGeoData();
 loadToday();

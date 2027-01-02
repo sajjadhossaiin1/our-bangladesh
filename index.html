@@ -53,13 +53,13 @@
       <a href="#/" data-i18n="navHome">Home</a>
       <a href="#/topic/history" data-i18n="navHistory">History</a>
       <a href="#/topic/geography" data-i18n="navGeography">Geography</a>
-      <a href="#map" data-i18n="navMap">Map</a>
+      <a href="#/map" data-i18n="navMap">Map</a>
       <a href="#/districts" data-i18n="navDistricts">Districts</a>
       <a href="#/topic/culture" data-i18n="navCulture">Culture</a>
       <a href="#/topic/tourism" data-i18n="navTourism">Tourism</a>
       <a href="#/people" data-i18n="navPeople">Famous People</a>
-      <a href="#news" data-i18n="navNews">News</a>
-      <a href="#qa" data-i18n="navQa">Q&amp;A</a>
+      <a href="#/news" data-i18n="navNews">News</a>
+      <a href="#/qa" data-i18n="navQa">Q&amp;A</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language / ভাষা">
       <button id="langBn" class="lang-btn active" type="button">বাংলা</button>
@@ -123,32 +123,9 @@
     <h2 data-i18n="newsTitle">বাংলাদেশের নতুন খবর</h2>
     <p class="section-lead" data-i18n="newsLead">গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।</p>
     <div id="newsGrid" class="news-grid"></div>
+    <p class="center"><a class="view-all-btn" href="#/news" data-i18n="viewAllNews">সব খবর দেখুন</a></p>
   </section>
 
-  <section id="map" class="section wrap">
-    <p class="section-tag" data-i18n="mapTag">ইন্টারঅ্যাক্টিভ ম্যাপ</p>
-    <h2 data-i18n="mapTitle">বাংলাদেশের ম্যাপ</h2>
-    <p class="section-lead" data-i18n="mapLead">আপনার বিভাগ, জেলা ও উপজেলা খুঁজে বের করুন — zoom করে কাছ থেকে দেখুন।</p>
-    <div class="map-layout">
-      <div class="map-box">
-        <div id="bdMap" role="application" aria-label="Bangladesh map"></div>
-        <p id="mapStatus" class="map-status" role="status"></p>
-      </div>
-      <aside class="map-panel">
-        <div class="map-tabs" role="tablist" aria-label="Map level">
-          <button type="button" class="map-tab active" data-level="division" role="tab" aria-selected="true" data-i18n="tabDivision">বিভাগ</button>
-          <button type="button" class="map-tab" data-level="district" role="tab" aria-selected="false" data-i18n="tabDistrict">জেলা</button>
-          <button type="button" class="map-tab" data-level="upazila" role="tab" aria-selected="false" data-i18n="tabUpazila">উপজেলা</button>
-        </div>
-        <label class="sr-only" for="mapSearch" data-i18n="mapSearchLabel">জায়গা খুঁজুন</label>
-        <input id="mapSearch" type="search" list="placeList" autocomplete="off" data-i18n-ph="mapSearchPlaceholder" placeholder="বিভাগ / জেলা / উপজেলা খুঁজুন...">
-        <datalist id="placeList"></datalist>
-        <div id="mapInfo" class="map-info"></div>
-        <h3 id="mapListTitle" class="map-list-title"></h3>
-        <ul id="mapList" class="map-list"></ul>
-      </aside>
-    </div>
-  </section>
 
   <section class="section wrap categories">
     <h2 class="center" data-i18n="catTitle">বিষয় অনুযায়ী খুঁজুন</h2>
@@ -165,47 +142,14 @@
         </span>
         <strong data-i18n="catPeople">বিখ্যাত মানুষ</strong><small>Famous People</small>
       </a>
-      <a class="cat-card" href="#qa"><span class="cat-img cat-qa"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Curzon%20Hall%2C%20Dhaka%20University%2006.jpg?width=640" alt="কার্জন হল, ঢাকা বিশ্ববিদ্যালয়" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catQa">প্রশ্নোত্তর</strong><small>Q&amp;A</small></a>
+      <a class="cat-card" href="#/qa"><span class="cat-img cat-qa"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Curzon%20Hall%2C%20Dhaka%20University%2006.jpg?width=640" alt="কার্জন হল, ঢাকা বিশ্ববিদ্যালয়" loading="lazy" onerror="this.remove()"></span><strong data-i18n="catQa">প্রশ্নোত্তর</strong><small>Q&amp;A</small></a>
     </div>
   </section>
 
-  <section id="history" class="section wrap">
-    <h2 data-i18n="historyTitle">ইতিহাস</h2>
-    <p class="section-lead" data-i18n="historyLead">প্রাচীন বঙ্গ থেকে স্বাধীন বাংলাদেশ — গুরুত্বপূর্ণ মুহূর্তগুলো।</p>
-    <ol id="timeline" class="timeline"></ol>
-  </section>
 
-  <section id="geography" class="section section-alt">
-    <div class="wrap">
-      <h2 data-i18n="geoTitle">ভূগোল ও জাতীয় পরিচয়</h2>
-      <p class="section-lead" data-i18n="geoLead">নদীমাতৃক বাংলাদেশের ভূমি, নদী, প্রকৃতি ও জাতীয় প্রতীক।</p>
-      <div id="factGrid" class="fact-grid"></div>
-    </div>
-  </section>
 
-  <section id="districts" class="section wrap">
-    <h2 data-i18n="districtsTitle">৬৪ জেলা</h2>
-    <p class="section-lead" data-i18n="districtsLead">বিভাগ অনুযায়ী সব জেলা। জেলায় চাপ দিলে বিস্তারিত তথ্য দেখা যাবে।</p>
-    <label class="sr-only" for="districtFilter" data-i18n="districtFilterLabel">জেলা খুঁজুন</label>
-    <input id="districtFilter" class="filter-input" type="search" autocomplete="off" data-i18n-ph="districtFilterPlaceholder" placeholder="জেলার নাম লিখুন...">
-    <div id="districtCards" class="district-cards"></div>
-    <div id="districtDetail" class="district-detail" aria-live="polite"></div>
-    <div id="districtGrid"></div>
-  </section>
 
-  <section id="culture" class="section section-alt">
-    <div class="wrap">
-      <h2 data-i18n="cultureTitle">সংস্কৃতি</h2>
-      <p class="section-lead" data-i18n="cultureLead">ভাষা, উৎসব, খাবার, পোশাক ও লোকসংস্কৃতি।</p>
-      <div id="cultureGrid" class="card-grid"></div>
-    </div>
-  </section>
 
-  <section id="tourism" class="section wrap">
-    <h2 data-i18n="tourismTitle">পর্যটন</h2>
-    <p class="section-lead" data-i18n="tourismLead">বাংলাদেশের বিখ্যাত দর্শনীয় স্থান।</p>
-    <div id="tourismGrid" class="card-grid"></div>
-  </section>
 
   <section id="more" class="section wrap">
     <h2 data-i18n="moreTitle">আরও জানুন</h2>
@@ -213,30 +157,13 @@
     <div id="moreGrid" class="topic-grid"></div>
   </section>
 
-  <section id="people" class="section section-alt">
+
+  <section class="section section-alt">
     <div class="wrap">
       <h2 data-i18n="peopleTitle">বিখ্যাত মানুষ</h2>
-      <p class="section-lead" data-i18n="peopleLead">বাংলাদেশের বিখ্যাত ব্যক্তিদের সংক্ষিপ্ত জীবনী।</p>
-      <label class="sr-only" for="peopleFilter" data-i18n="peopleFilterLabel">বিখ্যাত মানুষ খুঁজুন</label>
-      <input id="peopleFilter" class="filter-input" type="search" autocomplete="off" data-i18n-ph="peopleFilterPlaceholder" placeholder="নাম লিখুন...">
-      <div id="peopleChips" class="people-chips"></div>
-      <p id="peopleCount" class="people-count"></p>
-      <div id="peopleGrid" class="people-grid"></div>
+      <div id="peopleGrid" class="people-grid people-strip"></div>
       <p class="center"><a class="view-all-btn" href="#/people" data-i18n="viewAllPeople">সব বিখ্যাত মানুষ দেখুন</a></p>
     </div>
-  </section>
-
-  <section id="qa" class="section wrap">
-    <h2 data-i18n="qaTitle">প্রশ্নোত্তর</h2>
-    <p class="section-lead" data-i18n="qaLead">বাংলাদেশ সম্পর্কে যেকোনো প্রশ্ন করুন — উত্তর এখানেই পাবেন।</p>
-    <form id="qaForm" class="qa-form">
-      <label class="sr-only" for="qaInput" data-i18n="qaLabel">আপনার প্রশ্ন</label>
-      <input id="qaInput" type="text" autocomplete="off" data-i18n-ph="qaPlaceholder" placeholder="যেমন: বাংলাদেশের জাতীয় ফল কী?">
-      <button type="submit" data-i18n="qaBtn">উত্তর খুঁজুন</button>
-    </form>
-    <div id="qaResult" class="qa-result" aria-live="polite"></div>
-    <h3 data-i18n="faqTitle">সাধারণ প্রশ্ন</h3>
-    <div id="faqList" class="faq-list"></div>
   </section>
 </main>
 <main id="pageView" hidden></main>

@@ -258,3 +258,16 @@ headline card and detail page are generated automatically. Optional
 richer fields: `slug`, `detailBn/detailEn` (longer full detail;
 falls back to body), and `tags: [...]` to improve related-post
 matching. Never invent facts; keep the source link on every post.
+
+## Page structure — home is only an index (2027-01-02)
+
+Sajjad asked that everything not be on one page: tapping a topic must open
+another page. Home (`#/`) therefore shows ONLY: hero + search, stats,
+Today summary (weather/prayer/holidays), latest 6 news headlines only,
+category cards (photo + title), topic cards (title only), and 8 famous
+people (photo + name only). No full history/geography/districts/culture/
+tourism/people/Q&A/map content on home. Every card/nav item opens its own
+page: `#/topic/<slug>`, `#/people`, `#/person/<slug>`, `#/districts`,
+`#/district/<slug>`, `#/division/<slug>`, `#/news`, `#/news/<slug>`,
+`#/map`, `#/qa` — each with breadcrumb/back and Similar at the bottom.
+Future hourly news: keep headline-only cards; details on the post page.
