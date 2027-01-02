@@ -293,3 +293,6 @@ Future hourly news: keep headline-only cards; details on the post page.
   card photos width 640, lazy + async decoding. Skip link, aria-current nav,
   Khaleda Zia card alt text, expanded footer (about/explore/sources),
   sitemap lists main routes.
+
+## Detail depth (2027-01-02)
+Every topic/place/culture/fact/event/question/person/district/division page now has multi-section expanded detail (`DETAIL_EXTRA` in app.js, BN+EN, own-word Wikipedia/Banglapedia CC BY-SA). History/Liberation War/Language Movement have 8 sections each. When publishing updates, bump the `?v=` query on app.js/style.css in index.html so phones fetch fresh files instead of cache.

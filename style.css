@@ -333,3 +333,7 @@ img{max-width:100%}
 
 /* Audit fix: suggestion rows must not overflow small phones */
 @media (max-width:560px){.suggest-item{flex-direction:column;gap:2px}.suggest-item small{white-space:normal}}
+
+/* Expanded detail sections */
+.detail-h2{font-size:1.25rem;margin:1.6rem 0 .5rem;color:var(--green-dark,#064e3b)}
+.detail-para{line-height:1.85;margin:0 0 1rem;font-size:1.02rem}
