@@ -1004,7 +1004,7 @@ const I18N = {
     humidity:"আর্দ্রতা", wind:"বাতাস", maxMin:"সর্বোচ্চ / সর্বনিম্ন", sunrise:"সূর্যোদয়", sunset:"সূর্যাস্ত",
     nextWord:"পরবর্তী", nextPrayer:"পরবর্তী নামাজ", approxWord:"সম্ভাব্য", govHoliday:"সরকারি ছুটি",
     holidayNote:"চাঁদ দেখার ওপর নির্ভরশীল ছুটির তারিখ একদিন এদিক-ওদিক হতে পারে।",
-    loading:"লোড হচ্ছে...", sourceWord:"সূত্র", yourArea:"আপনার এলাকা অনুযায়ী", fallbackLoc:"ডিফল্ট",
+    loading:"লোড হচ্ছে...", sourceWord:"সূত্র", yourArea:"আপনার এলাকা অনুযায়ী", fallbackLoc:"ডিফল্ট", lastSaved:"শেষ সেভ করা তথ্য", weatherLoading:"আবহাওয়া লোড হচ্ছে...", prayerLoading:"নামাজের সময় লোড হচ্ছে...",
     weatherFail:"আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
     prayerFail:"নামাজের সময় এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
     areaWord:"আয়তন", sqKm:"বর্গ কিমি", detailsWord:"বিস্তারিত জানুন", seeOnMap:"ম্যাপে দেখুন", closeWord:"বন্ধ করুন",
@@ -1055,7 +1055,7 @@ const I18N = {
     humidity:"Humidity", wind:"Wind", maxMin:"Max / Min", sunrise:"Sunrise", sunset:"Sunset",
     nextWord:"next", nextPrayer:"Next prayer", approxWord:"approx.", govHoliday:"Government holiday",
     holidayNote:"Moon-dependent holiday dates may shift by a day with moon sighting.",
-    loading:"Loading...", sourceWord:"Source", yourArea:"for your area", fallbackLoc:"default",
+    loading:"Loading...", sourceWord:"Source", yourArea:"for your area", fallbackLoc:"default", lastSaved:"Last saved info", weatherLoading:"Loading weather...", prayerLoading:"Loading prayer times...",
     weatherFail:"Weather is not available right now. Check your internet and try again.",
     prayerFail:"Prayer times are not available right now. Check your internet and try again.",
     areaWord:"Area", sqKm:"sq km", detailsWord:"Details", seeOnMap:"See on map", closeWord:"Close",
@@ -1474,24 +1474,25 @@ const WEATHER_CODES = {
   95:["Thunderstorm","বজ্রঝড়"],96:["Thunderstorm","বজ্রঝড়"],99:["Thunderstorm","বজ্রঝড়"]
 };
 async function fetchJson(url, ms) {
-  const c = new AbortController(); const timer = setTimeout(() => c.abort(), ms || 12000);
+  const c = new AbortController(); const timer = setTimeout(() => c.abort(), ms || 5000);
   try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
   finally { clearTimeout(timer); }
 }
 async function detectLocation() {
-  try {
-    const d = await fetchJson("https://ipapi.co/json/");
-    if (d && !d.error && typeof d.latitude === "number")
-      return { city: d.city || "", country: d.country_name || "", lat: d.latitude, lon: d.longitude, fallback: false };
-    throw new Error("ipapi");
-  } catch (_) {
-    try {
-      const d = await fetchJson("https://ipwho.is/");
+  const DHAKA = { city: "Dhaka", country: "Bangladesh", lat: 23.81, lon: 90.41, fallback: true };
+  const tries = [
+    fetchJson("https://ipapi.co/json/", 3500).then(d => {
+      if (d && !d.error && typeof d.latitude === "number")
+        return { city: d.city || "", country: d.country_name || "", lat: d.latitude, lon: d.longitude, fallback: false };
+      throw new Error("ipapi");
+    }),
+    fetchJson("https://ipwho.is/", 3500).then(d => {
       if (d && d.success && typeof d.latitude === "number")
         return { city: d.city || "", country: d.country || "", lat: d.latitude, lon: d.longitude, fallback: false };
-    } catch (__) { /* fall through */ }
-  }
-  return { city: "Dhaka", country: "Bangladesh", lat: 23.81, lon: 90.41, fallback: true };
+      throw new Error("ipwho");
+    })
+  ];
+  try { return await Promise.any(tries); } catch (_) { return DHAKA; }
 }
 async function loadWeather(loc) {
   try {
@@ -1524,13 +1525,67 @@ async function loadPrayer(loc) {
   const tm = d.data.timings;
   return { Fajr: tm.Fajr, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha, Sunrise: tm.Sunrise };
 }
+const TODAY_CACHE_KEY = "ob-today-cache";
+let todayFromCache = false;
+function readTodayCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(TODAY_CACHE_KEY) || "null");
+    if (!c || !c.ts) return null;
+    const todayStr = new Date().toDateString();
+    // Weather: reuse up to 6 hours. Prayer: only same day.
+    const weather = (c.weather && Date.now() - c.ts < 6 * 3600 * 1000) ? c.weather : null;
+    const prayer = (c.prayer && c.day === todayStr) ? c.prayer : null;
+    if (!weather && !prayer) return null;
+    return { loc: c.loc || null, weather, prayer };
+  } catch (_) { return null; }
+}
+function saveTodayCache() {
+  try {
+    localStorage.setItem(TODAY_CACHE_KEY, JSON.stringify({
+      ts: Date.now(), day: new Date().toDateString(),
+      loc: visitorLoc, weather: weatherData, prayer: prayerData
+    }));
+  } catch (_) { /* storage full/blocked: ignore */ }
+}
 async function loadToday() {
+  todayError = { weather: false, prayer: false };
+  // 1) Instant paint: holidays (local data) + cached weather/prayer if any,
+  //    otherwise clear loading text. Never blank white boxes.
+  const cache = readTodayCache();
+  if (cache) {
+    if (!weatherData && cache.weather) weatherData = cache.weather;
+    if (!prayerData && cache.prayer) prayerData = cache.prayer;
+    if (!visitorLoc && cache.loc) visitorLoc = cache.loc;
+    todayFromCache = true;
+  }
   renderToday();
-  visitorLoc = await detectLocation();
+  // 2) Visitor area by IP, capped at 3.5s, Dhaka fallback.
+  const detected = await detectLocation();
+  // If IP lookup failed but we have cached data for a known area, keep that
+  // area label/coords instead of mislabelling cached data as Dhaka.
+  visitorLoc = (detected.fallback && cache && cache.loc && (weatherData || prayerData)) ? cache.loc : detected;
   renderToday();
-  try { weatherData = await loadWeather(visitorLoc); } catch (_) { todayError.weather = true; }
-  renderToday();
-  try { prayerData = await loadPrayer(visitorLoc); } catch (_) { todayError.prayer = true; }
+  // 3) Weather + prayer in parallel, 5s timeouts each.
+  const DHAKA = { city: "Dhaka", country: "Bangladesh", lat: 23.81, lon: 90.41, fallback: true };
+  await Promise.all([
+    (async () => {
+      try { weatherData = await loadWeather(visitorLoc); todayFromCache = false; }
+      catch (_) { if (!weatherData) todayError.weather = true; }
+      renderToday();
+    })(),
+    (async () => {
+      try { prayerData = await loadPrayer(visitorLoc); todayFromCache = false; }
+      catch (_) {
+        // Prayer fallback: Dhaka times rather than an empty card.
+        if (!visitorLoc.fallback) {
+          try { prayerData = await loadPrayer(DHAKA); visitorLoc = DHAKA; todayFromCache = false; }
+          catch (__) { if (!prayerData) todayError.prayer = true; }
+        } else if (!prayerData) todayError.prayer = true;
+      }
+      renderToday();
+    })()
+  ]);
+  if (weatherData || prayerData) saveTodayCache();
   renderToday();
 }
 function fmtTime(hhmm) {
@@ -1552,11 +1607,12 @@ function renderToday() {
       <li><span>${esc(t("wind"))}</span><strong>${bnNum(weatherData.wind)} km/h</strong></li>
       ${weatherData.tMax !== null ? `<li><span>${esc(t("maxMin"))}</span><strong>${bnNum(weatherData.tMax)}° / ${bnNum(weatherData.tMin)}°</strong></li>` : ""}
       ${weatherData.sunrise ? `<li><span>${esc(t("sunrise"))} / ${esc(t("sunset"))}</span><strong>${fmtTime(weatherData.sunrise)} / ${fmtTime(weatherData.sunset)}</strong></li>` : ""}
-      </ul><p class="src-note">${esc(t("sourceWord"))}: ${esc(weatherData.source)} · ${esc(t("yourArea"))}</p>`;
+      </ul><p class="src-note">${esc(t("sourceWord"))}: ${esc(weatherData.source)} · ${todayFromCache ? esc(t("lastSaved")) : esc(t("yourArea"))}</p>`;
   } else if (todayError.weather) {
-    w += `<p>${esc(t("weatherFail"))}</p>`;
-  } else w += `<p>${esc(t("loading"))}</p>`;
-  $("weatherCard").innerHTML = w;
+    w += `<p>${esc(t("weatherFail"))}</p><button type="button" class="retry-btn" id="weatherRetry">${esc(t("retry"))}</button>`;
+  } else w += `<p class="today-loading">${esc(t("weatherLoading"))}</p>`;
+  if ($("weatherCard")) $("weatherCard").innerHTML = w;
+  const wr = $("weatherRetry"); if (wr) wr.addEventListener("click", loadToday);
   // Prayer card
   let p = `<h3>${esc(t("prayerTitle"))} <span class="loc">${esc(locBadge)}</span></h3>`;
   if (prayerData) {
@@ -1573,16 +1629,17 @@ function renderToday() {
       const bnName = names.find(n => n[0] === nextKey)[1];
       p += `<div class="prayer-next">${esc(t("nextPrayer"))}: ${esc(lang === "bn" ? bnName : nextKey)} — ${fmtTime(prayerData[nextKey])}</div>`;
     }
-    p += `<p class="src-note">${esc(t("sourceWord"))}: Aladhan · ${esc(t("yourArea"))}</p>`;
+    p += `<p class="src-note">${esc(t("sourceWord"))}: Aladhan · ${todayFromCache ? esc(t("lastSaved")) : esc(t("yourArea"))}</p>`;
   } else if (todayError.prayer) {
-    p += `<p>${esc(t("prayerFail"))}</p>`;
-  } else p += `<p>${esc(t("loading"))}</p>`;
-  $("prayerCard").innerHTML = p;
+    p += `<p>${esc(t("prayerFail"))}</p><button type="button" class="retry-btn" id="prayerRetry">${esc(t("retry"))}</button>`;
+  } else p += `<p class="today-loading">${esc(t("prayerLoading"))}</p>`;
+  if ($("prayerCard")) $("prayerCard").innerHTML = p;
+  const pr = $("prayerRetry"); if (pr) pr.addEventListener("click", loadToday);
   // Holidays card
   const todayStr = new Date().toISOString().slice(0, 10);
   const upcoming = HOLIDAYS_2027.filter(h => h[0] >= todayStr).slice(0, 5);
   const show = upcoming.length ? upcoming : HOLIDAYS_2027.slice(0, 5);
-  $("holidayCard").innerHTML = `<h3>${esc(t("holidayTitle"))}</h3>
+  if ($("holidayCard")) $("holidayCard").innerHTML = `<h3>${esc(t("holidayTitle"))}</h3>
     <ul class="holiday-rows">${show.map((h, i) => {
       const d = new Date(h[0] + "T00:00:00");
       return `<li><span class="holiday-date ${i % 2 ? "" : "red"}">${bnNum(d.getDate())}<br>${esc(lang === "bn" ? ["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"][d.getMonth()] : EN_MONTHS[d.getMonth()].slice(0, 3))}</span>
@@ -1650,9 +1707,21 @@ function renderDistrictCards() {
 
 /* ---------- Map ---------- */
 let map = null, markerLayer = null, mapLevel = "division";
+let leafletLoading = false;
 function initMap() {
   if (!$("bdMap")) return;
-  if (typeof L === "undefined") { if ($("mapStatus")) $("mapStatus").textContent = t("mapOffline"); return; }
+  if (typeof L === "undefined") {
+    if ($("mapStatus")) $("mapStatus").textContent = t("loading");
+    if (!leafletLoading) {
+      leafletLoading = true;
+      const sc = document.createElement("script");
+      sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      sc.onload = () => { leafletLoading = false; initMap(); };
+      sc.onerror = () => { leafletLoading = false; if ($("mapStatus")) $("mapStatus").textContent = t("mapOffline"); };
+      document.head.appendChild(sc);
+    }
+    return;
+  }
   if (map) { map.remove(); map = null; }
   map = L.map("bdMap", { scrollWheelZoom: false }).setView([23.7, 90.4], 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

@@ -111,9 +111,9 @@
     <h2 data-i18n="todayTitle">আজকের বাংলাদেশ</h2>
     <p class="section-lead" data-i18n="todayLead">আপনার এলাকার আবহাওয়া ও নামাজের সময়, আর সামনের সরকারি ছুটি।</p>
     <div class="today-grid">
-      <article class="today-card" id="weatherCard" aria-live="polite"></article>
-      <article class="today-card" id="prayerCard" aria-live="polite"></article>
-      <article class="today-card" id="holidayCard"></article>
+      <article class="today-card" id="weatherCard" aria-live="polite"><h3>আবহাওয়া</h3><p class="today-loading">আবহাওয়া লোড হচ্ছে...</p></article>
+      <article class="today-card" id="prayerCard" aria-live="polite"><h3>নামাজের সময়</h3><p class="today-loading">নামাজের সময় লোড হচ্ছে...</p></article>
+      <article class="today-card" id="holidayCard"><h3>ছুটির দিন</h3><p class="today-loading">লোড হচ্ছে...</p></article>
     </div>
   </section>
 
@@ -178,7 +178,51 @@
   </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* Instant paint before app.js arrives (slow network/VPN): fill the date bar
+   locally and show last saved weather/prayer from cache. app.js overwrites
+   both with fresh data when it runs. */
+(function () {
+  try {
+    var lang = localStorage.getItem("ob-lang") || "bn";
+    var now = new Date();
+    var BN_M = ["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+    var BN_W = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+    var EN_M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var EN_W = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var gy = now.getFullYear(), ny = new Date(gy, 3, 14);
+    var by = now >= ny ? gy - 593 : gy - 594;
+    var start = new Date(by + 593, 3, 14);
+    var day = Math.round((new Date(gy, now.getMonth(), now.getDate()) - start) / 86400000);
+    var leap = ((by + 594) % 4 === 0 && (by + 594) % 100 !== 0) || (by + 594) % 400 === 0;
+    var lens = [31,31,31,31,31,30,30,30,30,30, leap ? 31 : 30, 30], m = 0;
+    while (day >= lens[m]) { day -= lens[m]; m++; }
+    var bnD = function (n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
+    var bnText = BN_W[now.getDay()] + ", " + bnD(day + 1) + " " + BN_M[m] + " " + bnD(by) + " বঙ্গাব্দ";
+    var enText = EN_W[now.getDay()] + ", " + now.getDate() + " " + EN_M[now.getMonth()] + " " + gy;
+    var dBn = document.getElementById("dateBn"), dEn = document.getElementById("dateEn");
+    if (dBn && dEn) { dBn.textContent = lang === "bn" ? bnText : enText; dEn.textContent = lang === "bn" ? enText : bnText; }
+    var c = JSON.parse(localStorage.getItem("ob-today-cache") || "null");
+    if (c && c.weather && Date.now() - c.ts < 6 * 3600 * 1000) {
+      var wc = document.getElementById("weatherCard");
+      if (wc) wc.innerHTML = "<h3>" + (lang === "bn" ? "আবহাওয়া" : "Weather") + "</h3>" +
+        '<div class="weather-main"><span class="weather-temp">' + (lang === "bn" ? bnD(c.weather.temp) : c.weather.temp) + "°C</span>" +
+        '<span class="weather-cond">' + (lang === "bn" ? c.weather.condBn : c.weather.condEn) + "</span></div>" +
+        '<p class="src-note">' + (lang === "bn" ? "শেষ সেভ করা তথ্য" : "Last saved info") + "</p>";
+    }
+    if (c && c.prayer && c.day === now.toDateString()) {
+      var pc = document.getElementById("prayerCard");
+      var names = lang === "bn" ? ["ফজর","যোহর","আসর","মাগরিব","ইশা"] : ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+      var keys = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+      if (pc) pc.innerHTML = "<h3>" + (lang === "bn" ? "নামাজের সময়" : "Prayer Times") + "</h3>" +
+        '<ul class="prayer-rows">' + keys.map(function (k, i) {
+          return "<li><span>" + names[i] + "</span><strong>" + (lang === "bn" ? bnD(c.prayer[k]) : c.prayer[k]) + "</strong></li>";
+        }).join("") + "</ul>" +
+        '<p class="src-note">' + (lang === "bn" ? "শেষ সেভ করা তথ্য" : "Last saved info") + "</p>";
+    }
+  } catch (e) { /* app.js will fill everything */ }
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
