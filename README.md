@@ -279,3 +279,17 @@ page: `#/topic/<slug>`, `#/people`, `#/person/<slug>`, `#/districts`,
 `#/district/<slug>`, `#/division/<slug>`, `#/news`, `#/news/<slug>`,
 `#/map`, `#/qa` — each with breadcrumb/back and Similar at the bottom.
 Future hourly news: keep headline-only cards; details on the post page.
+
+
+## Quality pass (2027-01-02)
+- Every item has its own detail page: news `#/news/<slug>`, people, districts,
+  divisions, topics, plus places `#/place/<slug>`, culture `#/culture/<slug>`,
+  facts `#/fact/<slug>`, history events `#/event/<slug>`, questions
+  `#/question/<slug>` — full details, photo, source credit, similar items,
+  breadcrumb/back. Lists/home/topic pages show title + photo only.
+- Bad links show a 404 page (in-app + `404.html`); search covers people,
+  districts, divisions, upazilas, topics, news and all item pages.
+- Fast load: Leaflet CSS+JS lazy-load only on the map page, `app.js` deferred,
+  card photos width 640, lazy + async decoding. Skip link, aria-current nav,
+  Khaleda Zia card alt text, expanded footer (about/explore/sources),
+  sitemap lists main routes.

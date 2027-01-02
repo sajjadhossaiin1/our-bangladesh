@@ -92,7 +92,7 @@ const UPAZILAS_FALLBACK = [
 const commonsImg = (file, width) =>
   "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (width || 800);
 const cardPhoto = (file, alt) => file
-  ? `<img class="card-photo" src="${commonsImg(file, 800)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : "";
+  ? `<img class="card-photo" src="${commonsImg(file, 640)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
 
 const PEOPLE = [
   { en: "Sheikh Mujibur Rahman", img: "Official_Portrait_of_Bangabandhu_Sheikh_Mujibur_Rahman.jpg", bn: "শেখ মুজিবুর রহমান", years: "1920–1975",
@@ -1013,7 +1013,7 @@ const I18N = {
     peopleFromHere:"এই এলাকার বিখ্যাত মানুষ", topicWord:"বিষয়", photoWord:"ছবি", viewAllPeople:"সব বিখ্যাত মানুষ দেখুন", viewAllNews:"সব খবর দেখুন",
     moreTitle:"আরও জানুন", moreLead:"অর্থনীতি, শিক্ষা, খেলা, সরকারসহ বাংলাদেশের সব বিষয় — প্রতিটি বিষয়ের আলাদা পেজ।",
     searchPages:"পেজে যান", newsTag:"সর্বশেষ হালনাগাদ", newsTitle:"বাংলাদেশের নতুন খবর",
-    newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন", readFull:"পুরো খবর পড়ুন", allNews:"সব খবর", newsDetailNote:"এই পোস্টের সব বিস্তারিত এখানে দেওয়া হলো। আরও তথ্যের জন্য সূত্রের লিংকে যান।"
+    newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন", readFull:"পুরো খবর পড়ুন", allNews:"সব খবর", newsDetailNote:"এই পোস্টের সব বিস্তারিত এখানে দেওয়া হলো। আরও তথ্যের জন্য সূত্রের লিংকে যান।", notFoundTitle:"পেজটি পাওয়া যায়নি", notFoundText:"এই লিংকের পেজটি নেই। হোম পেজে ফিরে যান, অথবা ওপরে সার্চ করে খুঁজুন।", goHome:"হোম পেজে যান", readDetails:"বিস্তারিত পড়ুন", placeWord:"দর্শনীয় স্থান", cultureWord:"সংস্কৃতি", factWord:"তথ্য", eventWord:"ইতিহাসের ঘটনা", questionWord:"প্রশ্ন", footerAbout:"আমাদের সম্পর্কে", footerAboutText:"Our Bangladesh বাংলাদেশ সম্পর্কে জানার ওয়েবসাইট — ইতিহাস, ভূগোল, ৬৪ জেলা, বিখ্যাত মানুষ, সংস্কৃতি, পর্যটন আর প্রতিদিনের খবর, বাংলা ও ইংরেজিতে। প্রতিটি বিষয়ের আলাদা পেজ।", footerSources:"সূত্র ও কৃতজ্ঞতা", footerExplore:"ঘুরে দেখুন"
   },
   en: { brandSub:"Our Bangladesh", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
     navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navNews:"News", navQa:"Q&A",
@@ -1064,7 +1064,7 @@ const I18N = {
     peopleFromHere:"Famous people from here", topicWord:"Topic", photoWord:"Photo", viewAllPeople:"See all famous people", viewAllNews:"See all news",
     moreTitle:"Know More", moreLead:"Economy, education, sports, government and more — every topic has its own page.",
     searchPages:"Go to page", newsTag:"Latest updates", newsTitle:"Latest Bangladesh News",
-    newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source", readFull:"Read the full post", allNews:"All news", newsDetailNote:"All the details of this post are given here. For more, follow the source link."
+    newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source", readFull:"Read the full post", allNews:"All news", newsDetailNote:"All the details of this post are given here. For more, follow the source link.", notFoundTitle:"Page not found", notFoundText:"This link has no page. Go back home, or search above.", goHome:"Go to home page", readDetails:"Read details", placeWord:"Place to visit", cultureWord:"Culture", factWord:"Fact", eventWord:"History event", questionWord:"Question", footerAbout:"About us", footerAboutText:"Our Bangladesh is a website to know Bangladesh — history, geography, 64 districts, famous people, culture, tourism and daily news, in Bangla and English. Every topic has its own page.", footerSources:"Sources & credits", footerExplore:"Explore"
   }
 };
 
@@ -1300,14 +1300,14 @@ function renderTimeline() {
   if (!$("timeline")) return;
   $("timeline").innerHTML = TIMELINE.map(row => {
     const year = lang === "bn" ? row[1] : row[0], title = lang === "bn" ? row[3] : row[2], body = lang === "bn" ? row[5] : row[4];
-    const photo = row[6] ? `<img class="timeline-photo" src="${commonsImg(row[6], 900)}" alt="${esc(title)}" loading="lazy" onerror="this.remove()">` : "";
+    const photo = row[6] ? `<img class="timeline-photo" src="${commonsImg(row[6], 640)}" alt="${esc(title)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
     return `<li><span class="year">${esc(year)}</span> — <strong>${esc(title)}</strong>${photo}<p>${esc(body)}</p></li>`;
   }).join("");
 }
 function renderFacts() {
   if (!$("factGrid")) return;
   $("factGrid").innerHTML = FACTS.map(f =>
-    `<div class="fact">${f[4] ? `<img class="fact-photo" src="${commonsImg(f[4], 640)}" alt="${esc(lang === "bn" ? f[1] : f[0])}" loading="lazy" onerror="this.remove()">` : ""}<strong>${esc(lang === "bn" ? f[1] : f[0])}</strong><span>${esc(lang === "bn" ? f[3] : f[2])}</span></div>`).join("");
+    `<div class="fact">${f[4] ? `<img class="fact-photo" src="${commonsImg(f[4], 640)}" alt="${esc(lang === "bn" ? f[1] : f[0])}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<strong>${esc(lang === "bn" ? f[1] : f[0])}</strong><span>${esc(lang === "bn" ? f[3] : f[2])}</span></div>`).join("");
 }
 function renderCulture() {
   if (!$("cultureGrid")) return;
@@ -1335,8 +1335,8 @@ function renderDistricts(filter) {
 }
 function renderFaq() {
   if (!$("faqList")) return;
-  $("faqList").innerHTML = FAQ.map(f =>
-    `<details><summary>${esc(lang === "bn" ? f[1] : f[0])}</summary><p>${esc(lang === "bn" ? f[3] : f[2])}</p></details>`).join("");
+  $("faqList").innerHTML = ITEM_KINDS.question.items.map(x =>
+    `<p class="faq-item"><a href="${x.href}">${esc(lang === "bn" ? x.titleBn : x.titleEn)}</a></p>`).join("");
 }
 $("districtFilter") && $("districtFilter").addEventListener("input", e => renderDistricts(e.target.value));
 $("peopleFilter") && $("peopleFilter").addEventListener("input", e => { peopleQuery = e.target.value; renderPeople(); });
@@ -1662,7 +1662,7 @@ function districtDetailHtml(d) {
   const info = DISTRICT_INFO[d.en], note = DISTRICT_NOTES[d.en] || {};
   const div = divisionByEn(d.division);
   const ups = upazilas.filter(u => u.district === d.en);
-  return `${note.img ? `<img class="dd-photo" src="${commonsImg(note.img, 1000)}" alt="${esc(nameOf(d))}" loading="lazy" onerror="this.remove()">` : ""}
+  return `${note.img ? `<img class="dd-photo" src="${commonsImg(note.img, 1000)}" alt="${esc(nameOf(d))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <h3>${esc(nameOf(d))} ${esc(t("districtWord"))} <small>(${esc(otherName(d))})</small></h3>
     <ul>
       <li><small>${esc(t("divisionWord"))}</small><strong>${esc(div ? nameOf(div) : d.division)}</strong></li>
@@ -1696,7 +1696,7 @@ function renderDistrictCards() {
     const info = DISTRICT_INFO[en], note = DISTRICT_NOTES[en] || {};
     const div = divisionByEn(d.division);
     return `<button type="button" class="district-card" data-district-card="${esc(en)}">
-      <span class="dc-img">${note.img ? `<img src="${commonsImg(note.img, 640)}" alt="${esc(nameOf(d))}" loading="lazy" onerror="this.remove()">` : ""}</span>
+      <span class="dc-img">${note.img ? `<img src="${commonsImg(note.img, 640)}" alt="${esc(nameOf(d))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
       <span class="dc-body"><strong>${esc(nameOf(d))}</strong>
       <span class="dc-meta">${esc(div ? nameOf(div) : "")} ${esc(t("divisionWord"))}${info ? ` · ${esc(fmtPop(info[1]))} · ${bnNum(info[0].toLocaleString("en-IN"))} ${esc(t("sqKm"))}` : ""}</span>
       <span class="dc-more">${esc(t("detailsWord"))} →</span></span></button>`;
@@ -1714,6 +1714,9 @@ function initMap() {
     if ($("mapStatus")) $("mapStatus").textContent = t("loading");
     if (!leafletLoading) {
       leafletLoading = true;
+      const lc = document.createElement("link");
+      lc.rel = "stylesheet"; lc.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(lc);
       const sc = document.createElement("script");
       sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
       sc.onload = () => { leafletLoading = false; initMap(); };
@@ -1878,6 +1881,76 @@ function renderMore() {
 const slugify = s => s.toLowerCase().replace(/['.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 PEOPLE.forEach(p => { p.slug = slugify(p.en); });
 const personBySlug = slug => PEOPLE.find(p => p.slug === slug);
+
+/* Every card item has its own detail page: place / culture / fact / event / question */
+const ITEM_KINDS = {
+  place:   { rows: TOURISM,  parent: "#/topic/tourism",   parentKey: "tourismTitle",  wordKey: "placeWord" },
+  culture: { rows: CULTURE,  parent: "#/topic/culture",   parentKey: "cultureTitle",  wordKey: "cultureWord" },
+  fact:    { rows: FACTS,    parent: "#/topic/geography", parentKey: "geoTitle",      wordKey: "factWord" },
+  event:   { rows: TIMELINE, parent: "#/topic/history",   parentKey: "historyTitle",  wordKey: "eventWord" },
+  question:{ rows: FAQ,      parent: "#/qa",              parentKey: "qaTitle",       wordKey: "questionWord" }
+};
+function itemFields(kind, r) {
+  if (kind === "place") return { titleEn: r[0], titleBn: r[1], subEn: r[2], subBn: r[3], bodyEn: r[4], bodyBn: r[5], img: r[6] };
+  if (kind === "event") return { titleEn: r[2], titleBn: r[3], subEn: r[0], subBn: r[1], bodyEn: r[4], bodyBn: r[5], img: r[6] };
+  return { titleEn: r[0], titleBn: r[1], subEn: "", subBn: "", bodyEn: r[2], bodyBn: r[3], img: r[4] };
+}
+Object.entries(ITEM_KINDS).forEach(([kind, cfg]) => {
+  const seen = {};
+  cfg.items = cfg.rows.map(r => {
+    const f = itemFields(kind, r);
+    let slug = slugify(f.titleEn) || "item";
+    if (seen[slug]) slug = slug + "-" + (++seen[slug]); else seen[slug] = 1;
+    return { kind, slug, href: `#/${kind}/${slug}`, ...f };
+  });
+});
+const itemBySlug = (kind, slug) => (ITEM_KINDS[kind]?.items || []).find(x => x.slug === slug);
+function itemCard(x) {
+  const title = lang === "bn" ? x.titleBn : x.titleEn;
+  const sub = lang === "bn" ? x.subBn : x.subEn;
+  return `<article class="info-card item-card"><a class="item-card-link" href="${x.href}">
+    ${x.img ? cardPhoto(x.img, title) : ""}
+    ${sub ? `<span class="place">${esc(sub)}</span>` : ""}
+    <h3>${esc(title)}</h3>
+    <span class="read-more">${esc(t("readDetails"))} →</span></a></article>`;
+}
+function itemPage(x) {
+  const cfg = ITEM_KINDS[x.kind];
+  const title = lang === "bn" ? x.titleBn : x.titleEn;
+  const other = lang === "bn" ? x.titleEn : x.titleBn;
+  const sub = lang === "bn" ? x.subBn : x.subEn;
+  const body = lang === "bn" ? x.bodyBn : x.bodyEn;
+  setSeo(title, body, x.href);
+  const similar = cfg.items.filter(y => y !== x).slice(0, 6).map(y => ({
+    href: y.href, title: lang === "bn" ? y.titleBn : y.titleEn,
+    sub: lang === "bn" ? y.subBn : y.subEn, img: y.img }));
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { href: cfg.parent, label: t(cfg.parentKey) }, { label: title }])}
+    <article class="detail-page">
+      <p class="section-tag">${esc(t(cfg.wordKey))}${sub ? " · " + esc(sub) : ""}</p>
+      <h1>${esc(title)}</h1>
+      <p class="detail-sub">${esc(other)}</p>
+      ${x.img ? `<img class="detail-hero-photo" src="${commonsImg(x.img, 900)}" alt="${esc(title)}" decoding="async" onerror="this.remove()">` : ""}
+      <p class="detail-lead">${esc(body)}</p>
+      <p class="src-note">${esc(t("sourceWord"))}: Wikipedia / Banglapedia (CC BY-SA)${x.img ? ` · ${esc(t("photoWord"))}: Wikimedia Commons` : ""}</p>
+    </article>
+    ${relatedHtml(t("similarWord"), similar)}`);
+}
+function notFoundPage() {
+  setSeo(t("notFoundTitle"), t("notFoundText"), "");
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { label: t("notFoundTitle") }])}
+    <article class="detail-page center">
+      <h1>404 — ${esc(t("notFoundTitle"))}</h1>
+      <p class="detail-lead">${esc(t("notFoundText"))}</p>
+      <p><a class="view-all-btn" href="#/">${esc(t("goHome"))}</a></p>
+    </article>
+    ${relatedHtml(t("similarWord"), [
+      { href: "#/news", title: t("newsTitle") },
+      { href: "#/people", title: t("peopleTitle") },
+      { href: "#/districts", title: t("districtsTitle") },
+      { href: "#/qa", title: t("qaTitle") }])}`);
+}
 const districtBySlug = slug => districtsData().find(d => slugify(d.en) === slug);
 const divisionBySlug = slug => DIVISIONS.find(d => slugify(d.en) === slug);
 const catLabel = cat => PEOPLE_CATS[cat] ? PEOPLE_CATS[cat][lang === "bn" ? 1 : 0] : cat;
@@ -1885,7 +1958,7 @@ let peopleCat = "all", peopleQuery = "";
 
 function personCard(p) {
   return `<a class="person person-link" href="#/person/${p.slug}">
-    <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
     <h3>${esc(nameOf(p))}</h3><span class="years">${esc(bnNum(p.years))}</span>
     <span class="person-cat">${esc(catLabel(p.cat))}</span>
     <p>${esc(lang === "bn" ? p.bioBn : p.bioEn)}</p>
@@ -1910,7 +1983,7 @@ function renderPeople() {
   if (count) count.textContent = `${bnNum(list.length)} / ${bnNum(PEOPLE.length)} ${t("peopleWord")}`;
   const home = $("peopleGrid");
   if (home) home.innerHTML = PEOPLE.slice(0, 8).map(p => `<a class="person person-link person-mini" href="#/person/${p.slug}">
-    <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
     <h3>${esc(nameOf(p))}</h3><span class="years">${esc(bnNum(p.years))}</span></a>`).join("");
   const page = $("peoplePageGrid");
   if (page) page.innerHTML = list.map(personCard).join("") || `<p>${esc(t("notFound"))}</p>`;
@@ -1930,7 +2003,7 @@ function bindPeopleChips(root) {
 function relatedHtml(title, links) {
   if (!links.length) return "";
   return `<section class="related"><h2>${esc(title)}</h2><div class="related-grid">${links.map(l =>
-    `<a class="related-card" href="${l.href}">${l.img ? `<img src="${commonsImg(l.img, 400)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<strong>${esc(l.title)}</strong>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</a>`).join("")}</div></section>`;
+    `<a class="related-card" href="${l.href}">${l.img ? `<img src="${commonsImg(l.img, 400)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<strong>${esc(l.title)}</strong>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</a>`).join("")}</div></section>`;
 }
 function similarPeople(p) {
   const same = PEOPLE.filter(x => x !== p && (x.cat === p.cat || (p.from && x.from === p.from)));
@@ -1952,6 +2025,9 @@ function showPage(html) {
   pv.hidden = false;
   pv.innerHTML = `<div class="wrap page-wrap">${html}</div>`;
   window.scrollTo({ top: 0 });
+  const h = pv.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); }
+  document.querySelectorAll("#mainNav a").forEach(a =>
+    a.toggleAttribute("aria-current", a.getAttribute("href") === location.hash));
 }
 
 /* Per-view SEO: descriptive title/description/OG/canonical for each page
@@ -1990,7 +2066,7 @@ function personPage(p) {
     ${breadcrumb([{ href: "#/", label: t("homeWord") }, { href: "#/people", label: t("peopleTitle") }, { label: nameOf(p) }])}
     <article class="detail-page">
       <div class="detail-head">
-        <div class="detail-photo"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 800)}" alt="${esc(nameOf(p))}" onerror="this.remove()">` : ""}</div>
+        <div class="detail-photo"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 640)}" alt="${esc(nameOf(p))}" onerror="this.remove()">` : ""}</div>
         <div>
           <h1>${esc(nameOf(p))}</h1>
           <p class="detail-sub">${esc(otherName(p))} · ${esc(bnNum(p.years))}</p>
@@ -2085,25 +2161,18 @@ function divisionPage(div) {
 function topicPage(slug) {
   const topic = TOPICS[slug];
   if (topic) setSeo(topic[lang === "bn" ? 1 : 0], topic[lang === "bn" ? 3 : 2], `#/topic/${slug}`);
-  if (!topic) { showHome(); return; }
+  if (!topic) { notFoundPage(); return; }
   const title = topic[lang === "bn" ? 1 : 0];
   const points = lang === "bn" ? topic[5] : topic[4];
   let extra = "";
   if (slug === "history" || slug === "liberation-war" || slug === "language-movement")
-    extra = `<ol class="timeline">${TIMELINE.map(row => {
-      const year = lang === "bn" ? row[1] : row[0], ttl = lang === "bn" ? row[3] : row[2], body = lang === "bn" ? row[5] : row[4];
-      const photo = row[6] ? `<img class="timeline-photo" src="${commonsImg(row[6], 900)}" alt="${esc(ttl)}" loading="lazy" onerror="this.remove()">` : "";
-      return `<li><span class="year">${esc(year)}</span> — <strong>${esc(ttl)}</strong>${photo}<p>${esc(body)}</p></li>`;
-    }).join("")}</ol>`;
+    extra = `<div class="card-grid">${ITEM_KINDS.event.items.map(itemCard).join("")}</div>`;
   if (slug === "geography" || slug === "symbols")
-    extra = `<div class="fact-grid">${FACTS.map(f =>
-      `<div class="fact">${f[4] ? `<img class="fact-photo" src="${commonsImg(f[4], 640)}" alt="${esc(lang === "bn" ? f[1] : f[0])}" loading="lazy" onerror="this.remove()">` : ""}<strong>${esc(lang === "bn" ? f[1] : f[0])}</strong><span>${esc(lang === "bn" ? f[3] : f[2])}</span></div>`).join("")}</div>`;
+    extra = `<div class="card-grid">${ITEM_KINDS.fact.items.map(itemCard).join("")}</div>`;
   if (slug === "culture")
-    extra = `<div class="card-grid">${CULTURE.map(c =>
-      `<article class="info-card">${cardPhoto(c[4], lang === "bn" ? c[1] : c[0])}<h3>${esc(lang === "bn" ? c[1] : c[0])}</h3><p>${esc(lang === "bn" ? c[3] : c[2])}</p></article>`).join("")}</div>`;
+    extra = `<div class="card-grid">${ITEM_KINDS.culture.items.map(itemCard).join("")}</div>`;
   if (slug === "tourism")
-    extra = `<div class="card-grid">${TOURISM.map(c =>
-      `<article class="info-card">${cardPhoto(c[6], lang === "bn" ? c[1] : c[0])}<span class="place">${esc(lang === "bn" ? c[3] : c[2])}</span><h3>${esc(lang === "bn" ? c[1] : c[0])}</h3><p>${esc(lang === "bn" ? c[5] : c[4])}</p></article>`).join("")}</div>`;
+    extra = `<div class="card-grid">${ITEM_KINDS.place.items.map(itemCard).join("")}</div>`;
   if (slug === "sports") {
     const athletes = PEOPLE.filter(p => p.cat === "sports");
     extra = `<div class="people-grid">${athletes.map(personCard).join("")}</div>`;
@@ -2221,7 +2290,7 @@ function qaPage() {
 
 function route() {
   const hash = location.hash || "#/";
-  const m = hash.match(/^#\/(person|district|division|topic|news)\/([a-z0-9-]+)$/);
+  const m = hash.match(/^#\/(person|district|division|topic|news|place|culture|fact|event|question)\/([a-z0-9-]+)$/);
   if (hash === "#/" || hash === "#" || hash === "") { showHome(); return; }
   if (hash === "#/people") { peopleListPage(); return; }
   if (hash === "#/districts") { districtsListPage(); return; }
@@ -2235,8 +2304,9 @@ function route() {
     if (kind === "division") { const d = divisionBySlug(slug); if (d) { divisionPage(d); return; } }
     if (kind === "topic") { topicPage(slug); return; }
     if (kind === "news") { const n = newsBySlug(slug); if (n) { newsPage(n); return; } }
+    if (ITEM_KINDS[kind]) { const x = itemBySlug(kind, slug); if (x) { itemPage(x); return; } }
   }
-  if (hash.startsWith("#/")) { showHome(); return; }
+  if (hash.startsWith("#/")) { notFoundPage(); return; }
   const legacy = { map: "#/map", qa: "#/qa", news: "#/news", people: "#/people", districts: "#/districts",
     history: "#/topic/history", geography: "#/topic/geography", culture: "#/topic/culture", tourism: "#/topic/tourism" };
   const anchor = hash.slice(1);
@@ -2313,7 +2383,20 @@ function searchTargets(query) {
         sub: `${t("newsTitle")} · ${newsDate(n)}`,
         exact: n.titleEn.toLowerCase() === q || n.titleBn === raw, score: 35 });
   });
-  return targets.sort((a, b) => b.score - a.score).slice(0, 8);
+  Object.values(ITEM_KINDS).forEach(cfg => cfg.items.forEach(x => {
+    if (x.titleEn.toLowerCase().includes(q) || x.titleBn.includes(raw) ||
+        x.bodyEn.toLowerCase().includes(q) || x.bodyBn.includes(raw))
+      targets.push({ href: x.href, title: lang === "bn" ? x.titleBn : x.titleEn,
+        sub: t(cfg.wordKey), exact: x.titleEn.toLowerCase() === q || x.titleBn === raw, score: 32 });
+  }));
+  (typeof upazilas !== "undefined" ? upazilas : []).forEach(u => {
+    if (u.en.toLowerCase().includes(q) || u.bn.includes(raw))
+      targets.push({ href: `#/district/${slugify(u.district)}`, title: `${nameOf(u)} ${t("upazilaWord")}`,
+        sub: `${u.district} ${t("districtWord")}`, exact: u.en.toLowerCase() === q || u.bn === raw, score: 28 });
+  });
+  const seenHref = new Set();
+  return targets.sort((a, b) => b.score - a.score)
+    .filter(x => !seenHref.has(x.href) && seenHref.add(x.href)).slice(0, 8);
 }
 
 /* Live suggestion dropdown under the search boxes: typing a partial
