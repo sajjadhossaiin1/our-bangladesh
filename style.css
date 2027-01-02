@@ -330,3 +330,6 @@ button{cursor:pointer}
 img{max-width:100%}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.detail-hero-photo{max-height:260px}.cat-grid{grid-template-columns:1fr 1fr}}
+
+/* Audit fix: suggestion rows must not overflow small phones */
+@media (max-width:560px){.suggest-item{flex-direction:column;gap:2px}.suggest-item small{white-space:normal}}

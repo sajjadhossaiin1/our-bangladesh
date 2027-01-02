@@ -99,11 +99,11 @@
   </section>
 
   <section class="stats wrap" aria-label="Bangladesh at a glance">
-    <div class="stat"><strong>৮</strong><span data-i18n="statDivisions">বিভাগ</span></div>
-    <div class="stat"><strong>৬৪</strong><span data-i18n="statDistricts">জেলা</span></div>
+    <div class="stat"><strong data-stat-bn="৮" data-stat-en="8">৮</strong><span data-i18n="statDivisions">বিভাগ</span></div>
+    <div class="stat"><strong data-stat-bn="৬৪" data-stat-en="64">৬৪</strong><span data-i18n="statDistricts">জেলা</span></div>
     <div class="stat"><strong id="statUpazilas">৪৯৫</strong><span data-i18n="statUpazilas">উপজেলা</span></div>
-    <div class="stat"><strong>১,৪৭,৫৭০</strong><span data-i18n="statArea">বর্গ কিমি আয়তন</span></div>
-    <div class="stat"><strong>১৯৭১</strong><span data-i18n="statIndependence">স্বাধীনতা</span></div>
+    <div class="stat"><strong data-stat-bn="১,৪৭,৫৭০" data-stat-en="147,570">১,৪৭,৫৭০</strong><span data-i18n="statArea">বর্গ কিমি আয়তন</span></div>
+    <div class="stat"><strong data-stat-bn="১৯৭১" data-stat-en="1971">১৯৭১</strong><span data-i18n="statIndependence">স্বাধীনতা</span></div>
   </section>
 
 
@@ -211,7 +211,7 @@
     var start = new Date(by + 593, 3, 14);
     var day = Math.round((new Date(gy, now.getMonth(), now.getDate()) - start) / 86400000);
     var leap = ((by + 594) % 4 === 0 && (by + 594) % 100 !== 0) || (by + 594) % 400 === 0;
-    var lens = [31,31,31,31,31,30,30,30,30,30, leap ? 31 : 30, 30], m = 0;
+    var lens = [31,31,31,31,31,31,30,30,30,30, leap ? 30 : 29, 30], m = 0;
     while (day >= lens[m]) { day -= lens[m]; m++; }
     var bnD = function (n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
     var bnText = BN_W[now.getDay()] + ", " + bnD(day + 1) + " " + BN_M[m] + " " + bnD(by) + " বঙ্গাব্দ";

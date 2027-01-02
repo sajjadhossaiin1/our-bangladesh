@@ -843,6 +843,13 @@ FAQ.push(
   ["Who won the Nobel Prize from Bangladesh?","বাংলাদেশ থেকে কে নোবেল পুরস্কার পেয়েছেন?","Muhammad Yunus won the Nobel Peace Prize in 2006 (with Grameen Bank).","মুহাম্মদ ইউনূস ২০০৬ সালে নোবেল শান্তি পুরস্কার পান (গ্রামীণ ব্যাংকের সঙ্গে)।"]
 );
 
+/* Keep timeline in chronological order regardless of insertion order. */
+TIMELINE.sort((a, b) => {
+  const yr = r => { const m = String(r[0]).match(/(\d{3,4})/); if (!m) return 0;
+    return /BCE/.test(r[0]) ? -Number(m[1]) : Number(m[1]); };
+  return yr(a) - yr(b);
+});
+
 /* Topic pages — each topic has its own page (#/topic/<slug>) with related
    links at the bottom. [titleEn, titleBn, introEn, introBn, pointsEn[], pointsBn[], related[]] */
 const TOPICS = {
@@ -964,8 +971,8 @@ const TOPICS = {
 };
 
 const I18N = {
-  bn: { brandSub:"আমাদের বাংলাদেশ", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
-    navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navNews:"খবর", navQa:"Q&A",
+  bn: { brandSub:"আমাদের বাংলাদেশ", navHome:"হোম", navHistory:"ইতিহাস", navGeography:"ভূগোল", navMap:"ম্যাপ",
+    navDistricts:"জেলা", navCulture:"সংস্কৃতি", navTourism:"পর্যটন", navPeople:"বিখ্যাত মানুষ", navNews:"খবর", navQa:"প্রশ্নোত্তর",
     heroKicker:"জানুন · খুঁজুন · আবিষ্কার করুন", heroTitle:"আমাদের বাংলাদেশ",
     heroSub:"ইতিহাস, ভূগোল, সংস্কৃতি ও মানুষের গল্প — এক ঠিকানায়",
     searchLabel:"বাংলাদেশ সম্পর্কে প্রশ্ন করুন", searchPlaceholder:"বাংলাদেশ সম্পর্কে প্রশ্ন করুন...", searchBtn:"খুঁজুন",
@@ -1003,7 +1010,7 @@ const I18N = {
     weatherTitle:"আবহাওয়া", prayerTitle:"নামাজের সময়", holidayTitle:"ছুটির দিন",
     humidity:"আর্দ্রতা", wind:"বাতাস", maxMin:"সর্বোচ্চ / সর্বনিম্ন", sunrise:"সূর্যোদয়", sunset:"সূর্যাস্ত",
     nextWord:"পরবর্তী", nextPrayer:"পরবর্তী নামাজ", approxWord:"সম্ভাব্য", govHoliday:"সরকারি ছুটি",
-    holidayNote:"চাঁদ দেখার ওপর নির্ভরশীল ছুটির তারিখ একদিন এদিক-ওদিক হতে পারে।",
+    holidayNote:"চাঁদ দেখার ওপর নির্ভরশীল ছুটির তারিখ একদিন এদিক-ওদিক হতে পারে।", holidayNone:"এই বছরের ছুটির তালিকা শেষ; নতুন বছরের তালিকা শীঘ্রই যোগ হবে।",
     loading:"লোড হচ্ছে...", sourceWord:"সূত্র", yourArea:"আপনার এলাকা অনুযায়ী", fallbackLoc:"ডিফল্ট", lastSaved:"শেষ সেভ করা তথ্য", weatherLoading:"আবহাওয়া লোড হচ্ছে...", prayerLoading:"নামাজের সময় লোড হচ্ছে...",
     weatherFail:"আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
     prayerFail:"নামাজের সময় এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
@@ -1054,7 +1061,7 @@ const I18N = {
     weatherTitle:"Weather", prayerTitle:"Prayer Times", holidayTitle:"Public Holidays",
     humidity:"Humidity", wind:"Wind", maxMin:"Max / Min", sunrise:"Sunrise", sunset:"Sunset",
     nextWord:"next", nextPrayer:"Next prayer", approxWord:"approx.", govHoliday:"Government holiday",
-    holidayNote:"Moon-dependent holiday dates may shift by a day with moon sighting.",
+    holidayNote:"Moon-dependent holiday dates may shift by a day with moon sighting.", holidayNone:"This year's holiday list has ended; the new year's list will be added soon.",
     loading:"Loading...", sourceWord:"Source", yourArea:"for your area", fallbackLoc:"default", lastSaved:"Last saved info", weatherLoading:"Loading weather...", prayerLoading:"Loading prayer times...",
     weatherFail:"Weather is not available right now. Check your internet and try again.",
     prayerFail:"Prayer times are not available right now. Check your internet and try again.",
@@ -1235,9 +1242,10 @@ function districtsData() {
 function divisionByEn(en) { return DIVISIONS.find(d => d.en === en); }
 
 /* ---------- Date bar: Bangla + English dates together ---------- */
-/* Bangladesh revised calendar: 1 Boishakh = 14 April; first 5 months
-   (Boishakh–Bhadro) 31 days, next 7 months (Ashwin–Chaitro) 30 days,
-   Falgun gets one extra day (31) in a Gregorian leap year. */
+/* Bangladesh revised calendar (2019): 1 Boishakh = 14 April; first 6
+   months (Boishakh–Ashwin) 31 days, Kartik–Magh and Chaitro 30 days,
+   Falgun 29 days (30 in a Gregorian leap year). Anchors: 16 Dec = 1 Poush,
+   21 Feb = 8 Falgun, 26 Mar = 12 Chaitro. */
 const BN_MONTHS = ["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
 const BN_WEEKDAYS = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
 const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -1251,7 +1259,7 @@ function bengaliDate(date) {
   const by = date >= newYear ? gy - 593 : gy - 594; // Bengali year (sal)
   const start = new Date(by + 593, 3, 14);
   const day = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000);
-  const lengths = [31,31,31,31,31,30,30,30,30,30, isLeapYear(by + 594) ? 31 : 30, 30];
+  const lengths = [31,31,31,31,31,31,30,30,30,30, isLeapYear(by + 594) ? 30 : 29, 30];
   let rest = day, month = 0;
   while (rest >= lengths[month]) { rest -= lengths[month]; month++; }
   return { day: rest + 1, month, year: by };
@@ -1281,6 +1289,7 @@ function applyLang() {
     if (chip.dataset.queryBn === "কক্সবাজার" && lang === "en") chip.textContent = "Cox's Bazar";
   });
   $("statUpazilas").textContent = bnNum(upazilas.length >= 400 ? upazilas.length : 495);
+  document.querySelectorAll("[data-stat-bn]").forEach(el => { el.textContent = lang === "bn" ? el.dataset.statBn : el.dataset.statEn; });
   renderDateBar();
   renderAll();
   if (location.hash.startsWith("#/") && location.hash !== "#/") route();
@@ -1471,6 +1480,9 @@ const WEATHER_CODES = {
   51:["Light drizzle","হালকা গুঁড়ি বৃষ্টি"],53:["Drizzle","গুঁড়ি বৃষ্টি"],55:["Drizzle","গুঁড়ি বৃষ্টি"],
   61:["Light rain","হালকা বৃষ্টি"],63:["Rain","বৃষ্টি"],65:["Heavy rain","ভারী বৃষ্টি"],
   80:["Rain showers","বৃষ্টির ঝাপটা"],81:["Rain showers","বৃষ্টির ঝাপটা"],82:["Heavy showers","ভারী ঝাপটা"],
+  56:["Freezing drizzle","জমাট গুঁড়ি বৃষ্টি"],57:["Freezing drizzle","জমাট গুঁড়ি বৃষ্টি"],
+  66:["Freezing rain","জমাট বৃষ্টি"],67:["Freezing rain","জমাট বৃষ্টি"],71:["Snow","তুষার"],73:["Snow","তুষার"],
+  75:["Heavy snow","ভারী তুষার"],77:["Snow grains","তুষারকণা"],85:["Snow showers","তুষার ঝাপটা"],86:["Snow showers","তুষার ঝাপটা"],
   95:["Thunderstorm","বজ্রঝড়"],96:["Thunderstorm","বজ্রঝড়"],99:["Thunderstorm","বজ্রঝড়"]
 };
 async function fetchJson(url, ms) {
@@ -1591,7 +1603,7 @@ async function loadToday() {
 function fmtTime(hhmm) {
   if (!hhmm) return "—";
   const m = String(hhmm).match(/(\d{1,2}):(\d{2})/); if (!m) return hhmm;
-  let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  let h = +m[1]; const ap = lang === "bn" ? (h >= 12 ? "অপরাহ্ণ" : "পূর্বাহ্ণ") : (h >= 12 ? "PM" : "AM"); h = h % 12 || 12;
   return bnNum(`${h}:${m[2]} ${ap}`);
 }
 function renderToday() {
@@ -1636,16 +1648,16 @@ function renderToday() {
   if ($("prayerCard")) $("prayerCard").innerHTML = p;
   const pr = $("prayerRetry"); if (pr) pr.addEventListener("click", loadToday);
   // Holidays card
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const _now = new Date(); const todayStr = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;
   const upcoming = HOLIDAYS_2027.filter(h => h[0] >= todayStr).slice(0, 5);
-  const show = upcoming.length ? upcoming : HOLIDAYS_2027.slice(0, 5);
+  const show = upcoming;
   if ($("holidayCard")) $("holidayCard").innerHTML = `<h3>${esc(t("holidayTitle"))}</h3>
     <ul class="holiday-rows">${show.map((h, i) => {
       const d = new Date(h[0] + "T00:00:00");
       return `<li><span class="holiday-date ${i % 2 ? "" : "red"}">${bnNum(d.getDate())}<br>${esc(lang === "bn" ? ["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"][d.getMonth()] : EN_MONTHS[d.getMonth()].slice(0, 3))}</span>
       <span class="holiday-name">${esc(lang === "bn" ? h[2] : h[1])}${h[3] ? ` <span class="approx">(${esc(t("approxWord"))})</span>` : ""}
       <small>${bnNum(d.getFullYear())} · ${esc(t("govHoliday"))}</small></span></li>`;
-    }).join("")}</ul>
+    }).join("")}</ul>${show.length ? "" : `<p>${esc(t("holidayNone"))}</p>`}
     <p class="src-note">${esc(t("holidayNote"))}</p>`;
 }
 
@@ -1851,10 +1863,10 @@ async function loadGeoData() {
     const divName = id => { const d = divs.find(x => x.id === id); return d ? d.name : ""; };
     const distName = id => { const d = dists.find(x => x.id === id); return d ? d.name : ""; };
     if (Array.isArray(dists) && dists.length === 64) {
-      apiDistricts = dists.map(d => ({ en: d.name, bn: d.bn_name, division: divName(d.division_id), lat: d.lat, lon: d.lon }));
+      apiDistricts = dists.map(d => ({ en: d.name === "Chapainababganj" ? "Chapainawabganj" : d.name, bn: d.bn_name, division: divName(d.division_id), lat: d.lat, lon: d.lon }));
     }
     if (Array.isArray(upas) && upas.length > 400) {
-      upazilas = upas.map(u => ({ en: u.name, bn: u.bn_name, district: distName(u.district_id), lat: u.lat, lon: u.lon }));
+      upazilas = upas.map(u => ({ en: u.name, bn: u.bn_name, district: distName(u.district_id) === "Chapainababganj" ? "Chapainawabganj" : distName(u.district_id), lat: u.lat, lon: u.lon }));
     }
     if ($("mapStatus")) $("mapStatus").textContent = `${t("mapLoaded")} (${bnNum(upazilas.length)} ${t("tabUpazila")})`;
   } catch (_) {
@@ -1959,7 +1971,7 @@ let peopleCat = "all", peopleQuery = "";
 function personCard(p) {
   return `<a class="person person-link" href="#/person/${p.slug}">
     <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
-    <h3>${esc(nameOf(p))}</h3><span class="years">${esc(bnNum(p.years))}</span>
+    <h3>${esc(nameOf(p))}</h3>${p.years ? `<span class="years">${esc(bnNum(p.years))}</span>` : ""}
     <span class="person-cat">${esc(catLabel(p.cat))}</span>
     <p>${esc(lang === "bn" ? p.bioBn : p.bioEn)}</p>
     <span class="read-more">${esc(t("readBio"))} →</span></a>`;
@@ -1984,7 +1996,7 @@ function renderPeople() {
   const home = $("peopleGrid");
   if (home) home.innerHTML = PEOPLE.slice(0, 8).map(p => `<a class="person person-link person-mini" href="#/person/${p.slug}">
     <div class="avatar"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 400)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
-    <h3>${esc(nameOf(p))}</h3><span class="years">${esc(bnNum(p.years))}</span></a>`).join("");
+    <h3>${esc(nameOf(p))}</h3>${p.years ? `<span class="years">${esc(bnNum(p.years))}</span>` : ""}</a>`).join("");
   const page = $("peoplePageGrid");
   if (page) page.innerHTML = list.map(personCard).join("") || `<p>${esc(t("notFound"))}</p>`;
   document.querySelectorAll("[data-people-cat]").forEach(btn =>
@@ -2069,14 +2081,14 @@ function personPage(p) {
         <div class="detail-photo"><span aria-hidden="true">${esc((lang === "bn" ? p.bn : p.en).charAt(0))}</span>${p.img ? `<img src="${commonsImg(p.img, 640)}" alt="${esc(nameOf(p))}" onerror="this.remove()">` : ""}</div>
         <div>
           <h1>${esc(nameOf(p))}</h1>
-          <p class="detail-sub">${esc(otherName(p))} · ${esc(bnNum(p.years))}</p>
+          <p class="detail-sub">${esc(otherName(p))}${p.years ? " · " + esc(bnNum(p.years)) : ""}</p>
           <p class="detail-meta"><a class="meta-chip" href="#/people">${esc(catLabel(p.cat))}</a>
           ${(p.tags || []).map(tag => `<a class="meta-chip" href="#/people">${esc(catLabel(tag))}</a>`).join("")}
           ${fromDist ? `<a class="meta-chip" href="#/district/${slugify(fromDist.en)}">${esc(nameOf(fromDist))} ${esc(t("districtWord"))}</a>` : ""}</p>
         </div>
       </div>
       <p class="detail-lead">${esc(lang === "bn" ? p.bioBn : p.bioEn)}</p>
-      <p>${esc(lang === "bn" ? (p.longBn || "") : (p.longEn || ""))}</p>
+      ${(lang === "bn" ? p.longBn : p.longEn) ? `<p>${esc(lang === "bn" ? p.longBn : p.longEn)}</p>` : ""}
       <p class="src-note">${esc(t("sourceWord"))}: <a href="${wikiUrl}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA)${p.img ? ` · ${esc(t("photoWord"))}: Wikimedia Commons` : ""}</p>
     </article>
     ${relatedHtml(t("similarWord"), similarPeople(p))}`);
@@ -2284,7 +2296,7 @@ function qaPage() {
     ${relatedHtml(t("similarWord"), Object.keys(TOPICS).slice(0, 4).map(slug => ({
       href: `#/topic/${slug}`, title: TOPICS[slug][lang === "bn" ? 1 : 0] })))}`);
   renderFaq();
-  /* qa suggestions attached in qaPage() */
+  attachSuggestions($("qaInput"));
   $("qaForm").addEventListener("submit", e => { e.preventDefault(); askQuestion($("qaInput").value); });
 }
 
@@ -2377,17 +2389,17 @@ function searchTargets(query) {
         exact: topic[0].toLowerCase() === q || topic[1] === raw, score: 30 });
   });
   NEWS.forEach(n => {
-    if (n.titleEn.toLowerCase().includes(q) || n.titleBn.includes(raw) ||
-        n.bodyEn.toLowerCase().includes(q) || n.bodyBn.includes(raw))
+    const titleHit = n.titleEn.toLowerCase().includes(q) || n.titleBn.includes(raw);
+    if (titleHit || n.bodyEn.toLowerCase().includes(q) || n.bodyBn.includes(raw))
       targets.push({ href: `#/news/${n.slug}`, title: newsTitle(n),
         sub: `${t("newsTitle")} · ${newsDate(n)}`,
-        exact: n.titleEn.toLowerCase() === q || n.titleBn === raw, score: 35 });
+        exact: n.titleEn.toLowerCase() === q || n.titleBn === raw, score: titleHit ? 35 : 20 });
   });
   Object.values(ITEM_KINDS).forEach(cfg => cfg.items.forEach(x => {
-    if (x.titleEn.toLowerCase().includes(q) || x.titleBn.includes(raw) ||
-        x.bodyEn.toLowerCase().includes(q) || x.bodyBn.includes(raw))
+    const titleHit = x.titleEn.toLowerCase().includes(q) || x.titleBn.includes(raw);
+    if (titleHit || x.bodyEn.toLowerCase().includes(q) || x.bodyBn.includes(raw))
       targets.push({ href: x.href, title: lang === "bn" ? x.titleBn : x.titleEn,
-        sub: t(cfg.wordKey), exact: x.titleEn.toLowerCase() === q || x.titleBn === raw, score: 32 });
+        sub: t(cfg.wordKey), exact: x.titleEn.toLowerCase() === q || x.titleBn === raw, score: titleHit ? 32 : 18 });
   }));
   (typeof upazilas !== "undefined" ? upazilas : []).forEach(u => {
     if (u.en.toLowerCase().includes(q) || u.bn.includes(raw))
@@ -2395,7 +2407,7 @@ function searchTargets(query) {
         sub: `${u.district} ${t("districtWord")}`, exact: u.en.toLowerCase() === q || u.bn === raw, score: 28 });
   });
   const seenHref = new Set();
-  return targets.sort((a, b) => b.score - a.score)
+  return targets.sort((a, b) => (b.exact - a.exact) || (b.score - a.score))
     .filter(x => !seenHref.has(x.href) && seenHref.add(x.href)).slice(0, 8);
 }
 
