@@ -243,7 +243,9 @@ must be included in the next GitHub push.
 
 Sajjad's rule (2 Jan 2027): every post must have its own next/detail
 page with all the details of that post. News cards on the home page
-and on `#/news` are clickable and open `#/news/<slug>` — a shareable
+and on `#/news` show ONLY the headline (plus the date badge) — no
+excerpt, body or source on the card; all details are on the next
+page. Cards are clickable and open `#/news/<slug>` — a shareable
 detail page with breadcrumb/back button, date, full detail text in
 Bangla and English, source name + source link, and similar/related
 posts at the bottom. Site search also finds news posts and links to
@@ -252,7 +254,7 @@ their detail pages.
 For future hourly news runs: add each item to the `NEWS` array in
 `app.js` with `dateBn/dateEn`, `titleBn/titleEn`, `bodyBn/bodyEn`
 (full detail, not just a one-liner), `source` and `url`. The slug,
-card excerpt and detail page are generated automatically. Optional
+headline card and detail page are generated automatically. Optional
 richer fields: `slug`, `detailBn/detailEn` (longer full detail;
 falls back to body), and `tags: [...]` to improve related-post
 matching. Never invent facts; keep the source link on every post.

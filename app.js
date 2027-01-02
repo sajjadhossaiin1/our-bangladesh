@@ -1137,7 +1137,7 @@ const NEWS = [
 ];
 /* Every news post gets its own detail page (#/news/<slug>).
    Future hourly items only need the usual fields (dateBn/dateEn,
-   titleBn/titleEn, bodyBn/bodyEn, source, url); slug, excerpt and
+   titleBn/titleEn, bodyBn/bodyEn, source, url); slug and
    detail text are derived automatically. Optional richer fields:
    slug, detailBn/detailEn (full detail; falls back to body),
    tags: ["gopalganj", ...] for related-post matching. */
@@ -1152,19 +1152,16 @@ NEWS.forEach((n, i) => {
 const newsBySlug = slug => NEWS.find(n => n.slug === slug);
 const newsTitle = n => lang === "bn" ? n.titleBn : n.titleEn;
 const newsDate = n => lang === "bn" ? n.dateBn : n.dateEn;
-function newsExcerpt(n) {
-  const body = lang === "bn" ? n.bodyBn : n.bodyEn;
-  return body.length > 220 ? body.slice(0, 220).replace(/\s+\S*$/, "") + "…" : body;
-}
+/* List cards show ONLY the headline (plus date badge): Sajjad asked
+   "শুধু শিরোনাম থাকবে এবং সব ডিটেইলস পরের পেজে থাকবে" — all details
+   (body, source) live on the post's own detail page (#/news/<slug>). */
 function newsCard(n) {
   return `<article class="news-card">
     <a class="news-card-link" href="#/news/${n.slug}" aria-label="${esc(newsTitle(n))}">
       <p class="news-date">${esc(newsDate(n))}</p>
       <h3>${esc(newsTitle(n))}</h3>
-      <p>${esc(newsExcerpt(n))}</p>
       <span class="read-more">${esc(t("readFull"))} →</span>
     </a>
-    <p class="news-src">${esc(t("sourceWord"))}: ${esc(n.source)}</p>
   </article>`;
 }
 function renderNews() {
