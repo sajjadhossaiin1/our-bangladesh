@@ -1013,7 +1013,7 @@ const I18N = {
     peopleFromHere:"এই এলাকার বিখ্যাত মানুষ", topicWord:"বিষয়", photoWord:"ছবি", viewAllPeople:"সব বিখ্যাত মানুষ দেখুন",
     moreTitle:"আরও জানুন", moreLead:"অর্থনীতি, শিক্ষা, খেলা, সরকারসহ বাংলাদেশের সব বিষয় — প্রতিটি বিষয়ের আলাদা পেজ।",
     searchPages:"পেজে যান", newsTag:"সর্বশেষ হালনাগাদ", newsTitle:"বাংলাদেশের নতুন খবর",
-    newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন"
+    newsLead:"গুরুত্বপূর্ণ নতুন খবর ও তথ্য — বিশ্বস্ত সূত্র থেকে, সূত্রের লিংকসহ।", readSource:"সূত্রে পড়ুন", readFull:"পুরো খবর পড়ুন", allNews:"সব খবর", newsDetailNote:"এই পোস্টের সব বিস্তারিত এখানে দেওয়া হলো। আরও তথ্যের জন্য সূত্রের লিংকে যান।"
   },
   en: { brandSub:"Our Bangladesh", navHome:"Home", navHistory:"History", navGeography:"Geography", navMap:"Map",
     navDistricts:"Districts", navCulture:"Culture", navTourism:"Tourism", navPeople:"Famous People", navNews:"News", navQa:"Q&A",
@@ -1064,7 +1064,7 @@ const I18N = {
     peopleFromHere:"Famous people from here", topicWord:"Topic", photoWord:"Photo", viewAllPeople:"See all famous people",
     moreTitle:"Know More", moreLead:"Economy, education, sports, government and more — every topic has its own page.",
     searchPages:"Go to page", newsTag:"Latest updates", newsTitle:"Latest Bangladesh News",
-    newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source"
+    newsLead:"Important new news and information — from trusted sources, with source links.", readSource:"Read at source", readFull:"Read the full post", allNews:"All news", newsDetailNote:"All the details of this post are given here. For more, follow the source link."
   }
 };
 
@@ -1135,14 +1135,41 @@ const NEWS = [
     source:"The Business Standard (TBS) / Bangladesh Bank",
     url:"https://www.tbsnews.net/bangladesh/89-padma-bank-depositors-get-full-deposits-back-january-bb-1648076" }
 ];
+/* Every news post gets its own detail page (#/news/<slug>).
+   Future hourly items only need the usual fields (dateBn/dateEn,
+   titleBn/titleEn, bodyBn/bodyEn, source, url); slug, excerpt and
+   detail text are derived automatically. Optional richer fields:
+   slug, detailBn/detailEn (full detail; falls back to body),
+   tags: ["gopalganj", ...] for related-post matching. */
+const newsSlugify = txt => String(txt || "").toLowerCase().replace(/['.]/g, "")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70).replace(/-$/, "");
+NEWS.forEach((n, i) => {
+  if (!n.slug) n.slug = newsSlugify(n.titleEn) || ("post-" + (i + 1));
+  if (!n.detailBn) n.detailBn = n.bodyBn;
+  if (!n.detailEn) n.detailEn = n.bodyEn;
+  if (!Array.isArray(n.tags)) n.tags = [];
+});
+const newsBySlug = slug => NEWS.find(n => n.slug === slug);
+const newsTitle = n => lang === "bn" ? n.titleBn : n.titleEn;
+const newsDate = n => lang === "bn" ? n.dateBn : n.dateEn;
+function newsExcerpt(n) {
+  const body = lang === "bn" ? n.bodyBn : n.bodyEn;
+  return body.length > 220 ? body.slice(0, 220).replace(/\s+\S*$/, "") + "…" : body;
+}
+function newsCard(n) {
+  return `<article class="news-card">
+    <a class="news-card-link" href="#/news/${n.slug}" aria-label="${esc(newsTitle(n))}">
+      <p class="news-date">${esc(newsDate(n))}</p>
+      <h3>${esc(newsTitle(n))}</h3>
+      <p>${esc(newsExcerpt(n))}</p>
+      <span class="read-more">${esc(t("readFull"))} →</span>
+    </a>
+    <p class="news-src">${esc(t("sourceWord"))}: ${esc(n.source)}</p>
+  </article>`;
+}
 function renderNews() {
   const grid = $("newsGrid"); if (!grid) return;
-  grid.innerHTML = NEWS.map(n => `<article class="news-card">
-    <p class="news-date">${esc(lang === "bn" ? n.dateBn : n.dateEn)}</p>
-    <h3>${esc(lang === "bn" ? n.titleBn : n.titleEn)}</h3>
-    <p>${esc(lang === "bn" ? n.bodyBn : n.bodyEn)}</p>
-    <p class="news-src">${esc(t("sourceWord"))}: ${esc(n.source)} · <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t("readSource"))}</a></p>
-  </article>`).join("");
+  grid.innerHTML = NEWS.map(newsCard).join("");
 }
 
 let lang = localStorage.getItem("ob-lang") || "bn";
@@ -1714,6 +1741,8 @@ function renderMore() {
    Home: #/   People list: #/people   Person: #/person/<slug>
    Districts: #/districts   District: #/district/<slug>
    Division: #/division/<slug>   Topic: #/topic/<slug>
+   News list: #/news   News post: #/news/<slug> (every post has
+   its own detail page with full text, source and related posts)
    Every detail page ends with a Similar/Related section. Search results
    are links to these pages; an exact match navigates straight there. */
 const slugify = s => s.toLowerCase().replace(/['.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1958,18 +1987,65 @@ function topicPage(slug) {
     ${relatedHtml(t("similarWord"), topic[6].map(s => ({
       href: `#/topic/${s}`, title: TOPICS[s][lang === "bn" ? 1 : 0] })))}`);
 }
+function similarNews(n) {
+  const words = x => new Set((x.titleEn + " " + x.bodyEn).toLowerCase().match(/[a-z]{4,}/g) || []);
+  const mine = words(n);
+  return NEWS.filter(x => x !== n).map(x => {
+    let score = 0;
+    x.tags.forEach(tag => { if (n.tags.includes(tag)) score += 5; });
+    words(x).forEach(w => { if (mine.has(w)) score += 1; });
+    if (x.dateEn === n.dateEn) score += 2;
+    return { x, score };
+  }).sort((a, b) => b.score - a.score).slice(0, 6).map(({ x }) => ({
+    href: `#/news/${x.slug}`, title: newsTitle(x), sub: newsDate(x)
+  }));
+}
+function newsDetailHtml(n) {
+  const detail = lang === "bn" ? n.detailBn : n.detailEn;
+  const paras = detail.split(/\n+/).flatMap(part => {
+    const sentences = part.match(/[^।.!?]+[।.!?]+/g) || [part];
+    const out = [];
+    for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(" ").trim());
+    return out;
+  }).filter(Boolean);
+  return `<p class="news-date">${esc(newsDate(n))}</p>
+      <h1>${esc(newsTitle(n))}</h1>
+      <p class="detail-sub">${esc(lang === "bn" ? n.titleEn : n.titleBn)} · ${esc(lang === "bn" ? n.dateEn : n.dateBn)}</p>
+      ${paras.map((para, i) => `<p class="${i === 0 ? "detail-lead" : "news-detail-para"}">${esc(para)}</p>`).join("")}
+      <p class="news-detail-note">${esc(t("newsDetailNote"))}</p>
+      <p class="src-note">${esc(t("sourceWord"))}: ${esc(n.source)} ·
+        <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t("readSource"))}</a></p>`;
+}
+function newsPage(n) {
+  setSeo(newsTitle(n), lang === "bn" ? n.bodyBn : n.bodyEn, `#/news/${n.slug}`);
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { href: "#/news", label: t("newsTitle") }, { label: newsTitle(n) }])}
+    <article class="detail-page news-detail-page">${newsDetailHtml(n)}</article>
+    ${relatedHtml(t("similarWord"), similarNews(n))}`);
+}
+function newsListPage() {
+  setSeo(t("newsTitle"), t("newsLead"), "#/news");
+  showPage(`
+    ${breadcrumb([{ href: "#/", label: t("homeWord") }, { label: t("newsTitle") }])}
+    <h1 class="page-title">${esc(t("newsTitle"))}</h1>
+    <p class="section-lead">${esc(t("newsLead"))}</p>
+    <div class="news-grid">${NEWS.map(newsCard).join("")}</div>`);
+}
+
 function route() {
   const hash = location.hash || "#/";
-  const m = hash.match(/^#\/(person|district|division|topic)\/([a-z0-9-]+)$/);
+  const m = hash.match(/^#\/(person|district|division|topic|news)\/([a-z0-9-]+)$/);
   if (hash === "#/" || hash === "#" || hash === "") { showHome(); return; }
   if (hash === "#/people") { peopleListPage(); return; }
   if (hash === "#/districts") { districtsListPage(); return; }
+  if (hash === "#/news") { newsListPage(); return; }
   if (m) {
     const [, kind, slug] = m;
     if (kind === "person") { const p = personBySlug(slug); if (p) { personPage(p); return; } }
     if (kind === "district") { const d = districtBySlug(slug); if (d) { districtPage(d); return; } }
     if (kind === "division") { const d = divisionBySlug(slug); if (d) { divisionPage(d); return; } }
     if (kind === "topic") { topicPage(slug); return; }
+    if (kind === "news") { const n = newsBySlug(slug); if (n) { newsPage(n); return; } }
   }
   if (hash.startsWith("#/")) { showHome(); return; }
   showHome(hash.slice(1)); // legacy section anchor, e.g. #map, #qa
@@ -2036,6 +2112,13 @@ function searchTargets(query) {
     if (topic[0].toLowerCase().includes(q) || topic[1].includes(raw) || slug.includes(q.replace(/\s+/g, "-")))
       targets.push({ href: `#/topic/${slug}`, title: topic[lang === "bn" ? 1 : 0], sub: t("topicWord"),
         exact: topic[0].toLowerCase() === q || topic[1] === raw, score: 30 });
+  });
+  NEWS.forEach(n => {
+    if (n.titleEn.toLowerCase().includes(q) || n.titleBn.includes(raw) ||
+        n.bodyEn.toLowerCase().includes(q) || n.bodyBn.includes(raw))
+      targets.push({ href: `#/news/${n.slug}`, title: newsTitle(n),
+        sub: `${t("newsTitle")} · ${newsDate(n)}`,
+        exact: n.titleEn.toLowerCase() === q || n.titleBn === raw, score: 35 });
   });
   return targets.sort((a, b) => b.score - a.score).slice(0, 8);
 }

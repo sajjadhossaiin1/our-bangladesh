@@ -305,3 +305,9 @@ button{cursor:pointer}
 .suggest-item:last-child { border-bottom: none; }
 .suggest-item:hover, .suggest-item:focus { background: #eef7f1; }
 .suggest-item small { color: #5b7267; white-space: nowrap; }
+.news-card-link{display:block;text-decoration:none;color:inherit}
+.news-card-link:hover h3{text-decoration:underline}
+.news-card-link:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.news-detail-page h1{line-height:1.25}
+.news-detail-para{line-height:1.75;font-size:1.05rem}
+.news-detail-note{color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.2rem}
